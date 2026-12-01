@@ -1,117 +1,68 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom';
-import { MainLayout } from '@/layouts/MainLayout';
+import { lazy, Suspense, type ReactNode } from "react";
+import { createBrowserRouter, Navigate } from "react-router-dom";
+import { MainLayout } from "@/layouts/MainLayout";
 
-// Pages
-import HomePage from '@/pages/Home';
-import EducacaoInfantil from '@/pages/EducacaoInfantil';
-import EnsinoFundamental1 from '@/pages/EnsinoFundamental1';
-import EnsinoFundamental2 from '@/pages/EnsinoFundamental2';
-import EnsinoMedio from '@/pages/EnsinoMedio';
-import EnsinoPolivalente from '@/pages/EnsinoPolivalente';
-import Extracurriculares from '@/pages/Extracurriculares';
-import TecnologiaEducacional from '@/pages/TecnologiaEducacional';
-import Matriculas from '@/pages/Matriculas';
-import Contato from '@/pages/Contato';
-import Sobre from '@/pages/Sobre';
-import PropostaPedagogica from '@/pages/PropostaPedagogica';
-import SistemaEduc from '@/pages/SistemaEduc';
-import PortalSas from '@/pages/PortalSas';
-import CalendarioEscolar from '@/pages/CalendarioEscolar';
-import ListaMateriais from '@/pages/ListaMateriais';
-import Biblioteca from '@/pages/Biblioteca';
-import Magazine from '@/pages/Magazine';
-import Noticias from '@/pages/Noticias';
-import NoticiaDetail from '@/pages/NoticiaDetail';
+const HomePage = lazy(() => import("@/pages/Home"));
+const EducacaoInfantil = lazy(() => import("@/pages/EducacaoInfantil"));
+const EnsinoFundamental1 = lazy(() => import("@/pages/EnsinoFundamental1"));
+const EnsinoFundamental2 = lazy(() => import("@/pages/EnsinoFundamental2"));
+const EnsinoMedio = lazy(() => import("@/pages/EnsinoMedio"));
+const EnsinoPolivalente = lazy(() => import("@/pages/EnsinoPolivalente"));
+const Extracurriculares = lazy(() => import("@/pages/Extracurriculares"));
+const TecnologiaEducacional = lazy(() => import("@/pages/TecnologiaEducacional"));
+const Matriculas = lazy(() => import("@/pages/Matriculas"));
+const Contato = lazy(() => import("@/pages/Contato"));
+const Sobre = lazy(() => import("@/pages/Sobre"));
+const PropostaPedagogica = lazy(() => import("@/pages/PropostaPedagogica"));
+const SistemaEduc = lazy(() => import("@/pages/SistemaEduc"));
+const PortalSas = lazy(() => import("@/pages/PortalSas"));
+const CalendarioEscolar = lazy(() => import("@/pages/CalendarioEscolar"));
+const ListaMateriais = lazy(() => import("@/pages/ListaMateriais"));
+const Biblioteca = lazy(() => import("@/pages/Biblioteca"));
+const Magazine = lazy(() => import("@/pages/Magazine"));
+const Noticias = lazy(() => import("@/pages/Noticias"));
+const NoticiaDetail = lazy(() => import("@/pages/NoticiaDetail"));
+
+function withSuspense(element: ReactNode) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[60vh] flex items-center justify-center text-sm font-medium text-slate-500">
+          Carregando...
+        </div>
+      }
+    >
+      {element}
+    </Suspense>
+  );
+}
 
 export const router = createBrowserRouter([
   {
-    path: '/',
+    path: "/",
     element: <MainLayout />,
     children: [
-      {
-        index: true,
-        element: <HomePage />,
-      },
-      {
-        path: 'educacao-infantil',
-        element: <EducacaoInfantil />,
-      },
-      {
-        path: 'ensino-fundamental-1',
-        element: <EnsinoFundamental1 />,
-      },
-      {
-        path: 'ensino-fundamental-2',
-        element: <EnsinoFundamental2 />,
-      },
-      {
-        path: 'ensino-medio',
-        element: <EnsinoMedio />,
-      },
-      {
-        path: 'ensino-polivalente',
-        element: <EnsinoPolivalente />,
-      },
-      {
-        path: 'extracurriculares',
-        element: <Extracurriculares />,
-      },
-      {
-        path: 'tecnologia-educacional',
-        element: <TecnologiaEducacional />,
-      },
-      {
-        path: 'matriculas',
-        element: <Matriculas />,
-      },
-      {
-        path: 'contato',
-        element: <Contato />,
-      },
-      {
-        path: 'sobre',
-        element: <Sobre />,
-      },
-      {
-        path: 'proposta-pedagogica',
-        element: <PropostaPedagogica />,
-      },
-      {
-        path: 'sistema-educacional',
-        element: <SistemaEduc />,
-      },
-      {
-        path: 'portal-sas',
-        element: <PortalSas />,
-      },
-      {
-        path: 'calendario-escolar',
-        element: <CalendarioEscolar />,
-      },
-      {
-        path: 'lista-de-materiais',
-        element: <ListaMateriais />,
-      },
-      {
-        path: 'biblioteca',
-        element: <Biblioteca />,
-      },
-      {
-        path: 'magazine',
-        element: <Magazine />,
-      },
-      {
-        path: 'noticias',
-        element: <Noticias />,
-      },
-      {
-        path: 'noticias/:slug',
-        element: <NoticiaDetail />,
-      },
-      {
-        path: '*',
-        element: <Navigate to="/" replace />,
-      },
+      { index: true, element: withSuspense(<HomePage />) },
+      { path: "educacao-infantil", element: withSuspense(<EducacaoInfantil />) },
+      { path: "ensino-fundamental-1", element: withSuspense(<EnsinoFundamental1 />) },
+      { path: "ensino-fundamental-2", element: withSuspense(<EnsinoFundamental2 />) },
+      { path: "ensino-medio", element: withSuspense(<EnsinoMedio />) },
+      { path: "ensino-polivalente", element: withSuspense(<EnsinoPolivalente />) },
+      { path: "extracurriculares", element: withSuspense(<Extracurriculares />) },
+      { path: "tecnologia-educacional", element: withSuspense(<TecnologiaEducacional />) },
+      { path: "matriculas", element: withSuspense(<Matriculas />) },
+      { path: "contato", element: withSuspense(<Contato />) },
+      { path: "sobre", element: withSuspense(<Sobre />) },
+      { path: "proposta-pedagogica", element: withSuspense(<PropostaPedagogica />) },
+      { path: "sistema-educacional", element: withSuspense(<SistemaEduc />) },
+      { path: "portal-sas", element: withSuspense(<PortalSas />) },
+      { path: "calendario-escolar", element: withSuspense(<CalendarioEscolar />) },
+      { path: "lista-de-materiais", element: withSuspense(<ListaMateriais />) },
+      { path: "biblioteca", element: withSuspense(<Biblioteca />) },
+      { path: "magazine", element: withSuspense(<Magazine />) },
+      { path: "noticias", element: withSuspense(<Noticias />) },
+      { path: "noticias/:slug", element: withSuspense(<NoticiaDetail />) },
+      { path: "*", element: <Navigate to="/" replace /> },
     ],
   },
 ]);
