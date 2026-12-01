@@ -13,3 +13,15 @@ export interface BlogPost {
   published?: boolean;
   tags?: Array<{ tag: { id: string; name: string; slug: string; color?: string } }>;
 }
+
+export interface BlogPaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface PaginatedBlogPosts {
+  items: BlogPost[];
+  meta: BlogPaginationMeta;
+}

@@ -1,7 +1,8 @@
 import { httpClient, type HttpClient } from "@/core/http";
-import type { BlogPost } from "../types/blog.types";
+import type { BlogPost, PaginatedBlogPosts } from "../types/blog.types";
 
 const FALLBACK_POSTS: BlogPost[] = [];
+const DEFAULT_TAGS = ["Institucional", "Tecnologia", "Esportes", "Acadêmico", "Pastoral"];
 
 export interface GetPostsParams {
   search?: string;
@@ -43,9 +44,14 @@ export class BlogService {
       excerpt: raw.excerpt || (raw.content ? raw.content.slice(0, 160) + "..." : ""),
       content: raw.content || "",
       coverImageId: raw.coverImageId || raw.coverImage || "/posts/post-1-robotica.jpg",
-      date: raw.publishedAt || raw.createdAt
-        ? new Date(raw.publishedAt || raw.createdAt).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })
-        : raw.date || "Setembro, 2026",
+      date:
+        raw.publishedAt || raw.createdAt
+          ? new Date(raw.publishedAt || raw.createdAt).toLocaleDateString("pt-BR", {
+              day: "2-digit",
+              month: "long",
+              year: "numeric",
+            })
+          : raw.date || "Setembro, 2026",
       tag: rawTag,
       author: authorName,
       views: raw.views ?? 0,
@@ -54,29 +60,43 @@ export class BlogService {
     };
   }
 
-  async getAll(params?: GetPostsParams): Promise<BlogPost[]> {
+  async getPaginated(params?: GetPostsParams): Promise<PaginatedBlogPosts> {
+    const page = params?.page && params.page > 0 ? params.page : 1;
+    const limit = params?.limit && params.limit > 0 ? params.limit : 7;
+
     try {
-      const queryParams: Record<string, string | number> = {
-        limit: params?.limit ?? 50,
-      };
-      if (params?.search) queryParams.search = params.search;
-      if (params?.tag) queryParams.tag = params.tag;
-      if (params?.page) queryParams.page = params.page;
+      const queryParams: Record<string, string | number> = { page, limit };
+      if (params?.search?.trim()) queryParams.search = params.search.trim();
+      if (params?.tag && params.tag !== "TODAS") queryParams.tag = params.tag;
 
       const res = await this.client.get<any>("/posts", { params: queryParams });
       const rawList = Array.isArray(res) ? res : res?.data || [];
+      const rawMeta = res?.meta;
 
-      if (Array.isArray(rawList) && rawList.length > 0) {
-        const normalized = rawList
-          .map((p: any) => this.normalizePost(p))
-          .filter((p: BlogPost) => p.published);
+      const items = Array.isArray(rawList)
+        ? rawList.map((p: any) => this.normalizePost(p)).filter((p: BlogPost) => p.published)
+        : FALLBACK_POSTS;
 
-        return normalized.length > 0 ? normalized : FALLBACK_POSTS;
-      }
-      return FALLBACK_POSTS;
+      return {
+        items: items.length > 0 ? items : FALLBACK_POSTS,
+        meta: {
+          page: Number(rawMeta?.page) || page,
+          limit: Number(rawMeta?.limit) || limit,
+          total: Number(rawMeta?.total) || items.length,
+          totalPages: Number(rawMeta?.totalPages) || 1,
+        },
+      };
     } catch {
-      return FALLBACK_POSTS;
+      return {
+        items: FALLBACK_POSTS,
+        meta: { page: 1, limit, total: 0, totalPages: 1 },
+      };
     }
+  }
+
+  async getAll(params?: GetPostsParams): Promise<BlogPost[]> {
+    const result = await this.getPaginated({ ...params, limit: params?.limit ?? 50 });
+    return result.items;
   }
 
   async getByIdOrSlug(idOrSlug: string): Promise<BlogPost | null> {
@@ -101,9 +121,9 @@ export class BlogService {
       if (Array.isArray(list) && list.length > 0) {
         return list.map((t: any) => t.name || t.title).filter(Boolean);
       }
-      return ["Institucional", "Tecnologia", "Esportes", "Acadêmico", "Pastoral"];
+      return DEFAULT_TAGS;
     } catch {
-      return ["Institucional", "Tecnologia", "Esportes", "Acadêmico", "Pastoral"];
+      return DEFAULT_TAGS;
     }
   }
 }
