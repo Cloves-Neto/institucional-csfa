@@ -123,6 +123,7 @@ export const Header = () => {
     { label: 'Anos Finais', href: '/ensino-fundamental-2' },
     { label: 'Ensino Médio', href: '/ensino-medio' },
     { label: 'Ensino Polivalente', href: '/ensino-polivalente' },
+    { label: 'Aula de Robótica', href: '/aula-de-robotica' },
   ];
 
   const diferenciaisItems: DropdownItem[] = [

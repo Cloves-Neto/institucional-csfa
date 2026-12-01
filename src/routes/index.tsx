@@ -8,6 +8,7 @@ const EnsinoFundamental1 = lazy(() => import("@/pages/EnsinoFundamental1"));
 const EnsinoFundamental2 = lazy(() => import("@/pages/EnsinoFundamental2"));
 const EnsinoMedio = lazy(() => import("@/pages/EnsinoMedio"));
 const EnsinoPolivalente = lazy(() => import("@/pages/EnsinoPolivalente"));
+const AulaRobotica = lazy(() => import("@/pages/AulaRobotica"));
 const Extracurriculares = lazy(() => import("@/pages/Extracurriculares"));
 const TecnologiaEducacional = lazy(() => import("@/pages/TecnologiaEducacional"));
 const Matriculas = lazy(() => import("@/pages/Matriculas"));
@@ -48,6 +49,7 @@ export const router = createBrowserRouter([
       { path: "ensino-fundamental-2", element: withSuspense(<EnsinoFundamental2 />) },
       { path: "ensino-medio", element: withSuspense(<EnsinoMedio />) },
       { path: "ensino-polivalente", element: withSuspense(<EnsinoPolivalente />) },
+      { path: "aula-de-robotica", element: withSuspense(<AulaRobotica />) },
       { path: "extracurriculares", element: withSuspense(<Extracurriculares />) },
       { path: "tecnologia-educacional", element: withSuspense(<TecnologiaEducacional />) },
       { path: "matriculas", element: withSuspense(<Matriculas />) },
