@@ -2,51 +2,63 @@ import { Icon } from '@iconify/react';
 
 const pillars = [
   {
-    icon: 'lucide:check',
+    index: '01',
+    icon: 'lucide:layers',
     title: 'Formação Integral',
-    description: 'Desenvolvemos o potencial acadêmico, emocional e social do estudante.'
+    description: 'Desenvolvimento acadêmico, socioemocional e ético em equilíbrio ao longo de toda a jornada escolar.',
   },
   {
+    index: '02',
     icon: 'lucide:heart-handshake',
-    title: 'Ensino Cristão e Princípios',
-    description: 'Nossa educação é guiada pela fé e por valores sólidos, formando cidadãos éticos, fraternos e preparados para a vida.'
+    title: 'Princípios Franciscanos',
+    description: 'Educação orientada por valores cristãos, respeito à dignidade humana e compromisso comunitário.',
   },
   {
+    index: '03',
     icon: 'lucide:award',
-    title: 'Excelência com valores',
-    description: 'Ensino forte que inspira escolhas éticas e cidadania.'
+    title: 'Rigor Acadêmico',
+    description: 'Metodologia estruturada, acompanhamento contínuo e preparo sólido para os desafios contemporâneos.',
   },
   {
-    icon: 'lucide:hand-heart',
-    title: 'Ambiente acolhedor',
-    description: 'Respeito, solidariedade e fé em uma comunidade que acolhe de verdade.'
-  }
+    index: '04',
+    icon: 'lucide:shield-check',
+    title: 'Acolhimento e Presença',
+    description: 'Ambiente seguro, escuta ativa e parceria próxima entre escola e família no dia a dia.',
+  },
 ];
 
 export const PillarsSection = () => {
   return (
-    <section className="w-full bg-white py-12 md:py-16 px-6">
+    <section className="w-full bg-white py-14 md:py-16 px-6 border-b border-slate-100">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {pillars.map((pillar, i) => {
-            return (
-              <div key={i} className="group relative overflow-hidden rounded-4xl bg-white shadow-xl shadow-brand-navy/5 border border-slate-100 flex flex-col items-center justify-center p-8 text-center aspect-square transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-blue/20 hover:border-brand-blue/30 w-full">
-                <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full opacity-10 transition-transform group-hover:scale-150 bg-brand-blue"></div>
-                
-                <div className="relative z-10 flex flex-col items-center">
-                  <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-md transform group-hover:scale-110 transition-transform bg-brand-blue">
-                    <Icon icon={pillar.icon} className="w-8 h-8 text-brand-navy" strokeWidth={2} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {pillars.map((pillar) => (
+            <div
+              key={pillar.index}
+              className="group relative bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between text-left transition-colors duration-200 hover:border-brand-blue/60"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <div className="w-10 h-10 rounded-xl bg-sky-50/90 text-brand-blue flex items-center justify-center border border-sky-100/80">
+                    <Icon icon={pillar.icon} className="w-5 h-5" />
                   </div>
-                  <h3 className="text-xl md:text-2xl font-bold text-brand-navy mb-3 leading-tight">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">
-                    {pillar.description}
-                  </p>
+                  <span className="text-xs font-mono font-semibold text-slate-300 tracking-wider group-hover:text-brand-blue/70 transition-colors">
+                    {pillar.index}
+                  </span>
                 </div>
+
+                <h3 className="text-base font-extrabold text-brand-navy mb-2 leading-snug">
+                  {pillar.title}
+                </h3>
+
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {pillar.description}
+                </p>
               </div>
-            );
-          })}
+
+              <div className="mt-6 h-0.5 w-8 bg-slate-200 group-hover:w-14 group-hover:bg-brand-blue transition-all duration-300" />
+            </div>
+          ))}
         </div>
       </div>
     </section>

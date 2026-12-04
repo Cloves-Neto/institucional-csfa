@@ -14,7 +14,7 @@ import {
 
 export const HomePage = () => {
   return (
-    <main className="pt-24 lg:pt-0">
+    <div>
       <HeroBanner />
       <SloganSection />
       <SobreNosSection />
@@ -26,7 +26,7 @@ export const HomePage = () => {
       <BlogSection />
       <CtaSection />
       <ContactSection />
-    </main>
+    </div>
   );
 };
 

@@ -46,7 +46,7 @@ export const FacilitiesBento = () => {
           Nossa <br /> <span className="text-brand-blue">Estrutura</span>
         </h2>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-3 gap-4 md:h-[600px]">
+      <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-3 gap-4 md:h-[34rem]">
         {facilities.map((item) => (
           <div
             key={item.title}
@@ -60,7 +60,7 @@ export const FacilitiesBento = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-brand-navy/30 to-transparent group-hover:from-brand-navy/75 transition-colors z-10" />
             <div className={`absolute ${item.isLarge ? 'bottom-6 left-6 right-6' : 'bottom-4 left-4 right-4'} z-20`}>
-              <span className="inline-block w-6 h-1 rounded-full bg-brand-yellow mb-2" />
+              <span className="inline-block w-6 h-1 rounded-full bg-brand-blue mb-2" />
               <h3
                 className={`${
                   item.isLarge ? 'text-2xl' : 'text-lg'

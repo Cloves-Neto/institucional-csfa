@@ -3,73 +3,96 @@ import { Link } from 'react-router-dom';
 import { Icon } from '@iconify/react';
 
 const modules = [
-  { 
-    title: "Educação Infantil", 
-    desc: "Onde a descoberta do mundo acontece de forma lúdica, segura e cheia de afeto.", 
-    icon: <Icon icon="lucide:users" className="w-10 h-10 text-brand-navy" strokeWidth={2} />,
-    color: "bg-brand-blue",
-    link: "/educacao-infantil"
+  {
+    step: '01',
+    stage: 'Primeiros Anos',
+    title: 'Educação Infantil',
+    desc: 'Desenvolvimento cognitivo, motor e afetivo em um ambiente estruturado, seguro e acolhedor.',
+    icon: 'lucide:sprout',
+    link: '/educacao-infantil',
   },
-  { 
-    title: "Ensino Fundamental I", 
-    desc: "A base sólida para o futuro: estimulando a curiosidade, o raciocínio e a criatividade.", 
-    icon: <Icon icon="lucide:book-open" className="w-10 h-10 text-brand-navy" strokeWidth={2} />,
-    color: "bg-brand-blue",
-    link: "/ensino-fundamental-1"
+  {
+    step: '02',
+    stage: '1º ao 5º Ano',
+    title: 'Ensino Fundamental I',
+    desc: 'Consolidação da alfabetização, raciocínio lógico e autonomia nos hábitos de estudo.',
+    icon: 'lucide:book-open',
+    link: '/ensino-fundamental-1',
   },
-  { 
-    title: "Ensino Fundamental II", 
-    desc: "Preparação para novos desafios com autonomia, metodologias ativas e suporte emocional.", 
-    icon: <Icon icon="lucide:users" className="w-10 h-10 text-brand-navy" strokeWidth={2} />,
-    color: "bg-brand-blue",
-    link: "/ensino-fundamental-2"
+  {
+    step: '03',
+    stage: '6º ao 9º Ano',
+    title: 'Ensino Fundamental II',
+    desc: 'Aprofundamento disciplinar, pensamento crítico, metodologias ativas e projetos interdisciplinares.',
+    icon: 'lucide:compass',
+    link: '/ensino-fundamental-2',
   },
-  { 
-    title: "Ensino Médio", 
-    desc: "O trampolim para as melhores universidades e para o mercado de trabalho com excelência.", 
-    icon: <Icon icon="lucide:graduation-cap" className="w-10 h-10 text-brand-navy" strokeWidth={2} />,
-    color: "bg-brand-blue",
-    link: "/ensino-medio"
-  }
+  {
+    step: '04',
+    stage: '1ª à 3ª Série',
+    title: 'Ensino Médio',
+    desc: 'Alta performance acadêmica, simulados SAS e orientação estratégica para ENEM e vestibulares.',
+    icon: 'lucide:graduation-cap',
+    link: '/ensino-medio',
+  },
 ];
 
 export const ModulesSection: React.FC = () => {
   return (
-    <section className="py-12 md:py-16 px-6 max-w-6xl mx-auto">
-      <div className="mb-16 flex flex-col md:flex-row items-center gap-12 relative z-10">
-        <div className="w-full md:w-1/2 text-center md:text-left mx-auto md:mx-0">
-          <h2 className="text-3xl md:text-4xl font-black text-brand-navy mb-6 leading-tight">
-            Níveis de <br/> <span className="text-brand-blue">Ensino</span>
+    <section className="py-14 md:py-20 px-6 max-w-6xl mx-auto">
+      <div className="mb-12 flex flex-col md:flex-row items-center gap-10">
+        <div className="w-full md:w-1/2 text-center md:text-left">
+          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-brand-blue mb-3">
+            Jornada Acadêmica
+          </span>
+          <h2 className="text-3xl md:text-4xl font-black text-brand-navy mb-5 leading-tight">
+            Níveis de <span className="text-brand-blue">Ensino</span>
           </h2>
-          <p className="text-slate-600 leading-relaxed text-lg">
-            Formação humana e integral. A educação baseada em princípios é um dos pilares da nossa atuação. O jeito São Francisco de Assis de educar fundamenta-se na fé e nos valores cristãos, promovendo um ambiente de acolhimento e o diálogo com diversas áreas do conhecimento para preparar nossos estudantes para os desafios da vida.
+          <p className="text-slate-600 leading-relaxed text-base">
+            Formação humana e integral em todas as etapas. Nossa proposta pedagógica fundamenta-se na fé, nos valores cristãos e na excelência acadêmica, promovendo o diálogo entre diferentes áreas do conhecimento para preparar nossos estudantes para os desafios da vida.
           </p>
         </div>
-        
-        <div className="w-full md:w-1/2 flex justify-center lg:justify-end relative mt-8 md:mt-0">
+
+        <div className="w-full md:w-1/2 flex justify-center lg:justify-end">
           <div className="relative w-full max-w-md">
-            <img src="/sobre.svg" alt="Alunos Níveis de Ensino" className="w-full h-auto relative z-10 drop-shadow-xl" />
+            <img src="/sobre.svg" alt="Alunos Níveis de Ensino" className="w-full h-auto" />
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {modules.map((mod, idx) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {modules.map((mod) => (
           <Link
-            key={idx}
+            key={mod.step}
             to={mod.link}
-            className="group relative overflow-hidden rounded-4xl bg-white shadow-xl shadow-brand-navy/5 border border-slate-100 flex flex-col items-center justify-center p-8 text-center aspect-square transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-blue/20 hover:border-brand-blue/30 w-full"
+            className="group bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between text-left transition-colors duration-200 hover:border-brand-blue/60"
           >
-            <div className={`absolute -right-8 -top-8 w-32 h-32 rounded-full opacity-10 transition-transform group-hover:scale-150 ${mod.color}`}></div>
-            
-            <div className="relative z-10 flex flex-col items-center">
-              <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-md transform group-hover:scale-110 transition-transform ${mod.color}`}>
-                {mod.icon}
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <div className="w-10 h-10 rounded-xl bg-sky-50/90 text-brand-blue flex items-center justify-center border border-sky-100/80">
+                  <Icon icon={mod.icon} className="w-5 h-5" />
+                </div>
+                <span className="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-wider">
+                  {mod.step}
+                </span>
               </div>
-              <h3 className="text-2xl font-bold text-brand-navy mb-4 leading-tight">{mod.title}</h3>
-              <span className="text-brand-blue font-bold mt-2 flex items-center justify-center gap-1 group-hover:gap-2 transition-all">
-                Ver mais <Icon icon="lucide:arrow-right" className="w-4 h-4" />
+
+              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                {mod.stage}
               </span>
+
+              <h3 className="text-base font-extrabold text-brand-navy mb-2.5 leading-snug group-hover:text-brand-blue transition-colors">
+                {mod.title}
+              </h3>
+
+              <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                {mod.desc}
+              </p>
+            </div>
+
+            <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
+              <span>Conhecer segmento</span>
+              <Icon icon="lucide:arrow-right" className="w-4 h-4 text-brand-blue" />
             </div>
           </Link>
         ))}
