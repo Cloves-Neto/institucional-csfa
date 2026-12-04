@@ -6,7 +6,7 @@ const valores = [
   { icon: <Icon icon="lucide:globe" className="w-5 h-5" />, title: 'Cidadania', desc: 'Preparar o aluno para exercer seus direitos e deveres, atuando de forma crítica e consciente na sociedade.' },
   { icon: <Icon icon="lucide:target" className="w-5 h-5" />, title: 'Dignidade', desc: 'Respeito incondicional à singularidade de cada pessoa, valorizando suas diferenças e potencialidades.' },
   { icon: <Icon icon="lucide:book-open" className="w-5 h-5" />, title: 'Ética', desc: 'Formação moral sólida, com princípios que guiam as escolhas pessoais e profissionais ao longo da vida.' },
-  { icon: <Icon icon="lucide:check-circle2" className="w-5 h-5" />, title: 'Autonomia', desc: 'Estímulo ao desenvolvimento da independência e da responsabilidade desde os primeiros anos escolares.' }
+  { icon: <Icon icon="lucide:check-circle-2" className="w-5 h-5" />, title: 'Autonomia', desc: 'Estímulo ao desenvolvimento da independência e da responsabilidade desde os primeiros anos escolares.' }
 ];
 
 export const InstitutionalValuesSection = () => {

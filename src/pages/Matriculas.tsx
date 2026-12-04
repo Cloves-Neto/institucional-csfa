@@ -1,12 +1,18 @@
+import { Navigate } from 'react-router-dom';
 import { PageHero } from '@/components/shared/PageHero';
 import { ContactCTA } from '@/components/shared/ContactCTA';
 import {
   AdmissionsBanner,
   AdmissionsDifferentials,
   AdmissionsForm,
+  isAdmissionsCampaignOpen,
 } from '@/features/admissions';
 
 export const Matriculas = () => {
+  if (!isAdmissionsCampaignOpen()) {
+    return <Navigate to="/" replace />;
+  }
+
   return (
     <div className="bg-slate-50 font-sans text-slate-800 flex flex-col">
       <PageHero

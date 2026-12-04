@@ -17,14 +17,18 @@ export const ListaMateriais = () => {
       turmas: g.turmas.map((t) => ({ ...t, disponivel: Boolean(t.href) })),
     }))
   );
+  const [academicYear, setAcademicYear] = useState<number>(new Date().getFullYear());
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
     let isMounted = true;
     materialsService
-      .getFormattedGroups()
+      .getFormattedGroupsWithYear()
       .then((data) => {
-        if (isMounted) setGrupos(data);
+        if (isMounted) {
+          setGrupos(data.groups);
+          setAcademicYear(data.academicYear);
+        }
       })
       .finally(() => {
         if (isMounted) setIsLoading(false);
@@ -43,13 +47,13 @@ export const ListaMateriais = () => {
     <div className="bg-slate-50 font-sans text-slate-800 flex flex-col">
       <PageHero
         title={<>Lista de <span className="text-brand-blue">Materiais</span></>}
-        subtitle="Selecione o ano/série do seu filho e faça o download da lista de materiais para o ano letivo de 2026."
+        subtitle={`Selecione o ano/série do seu filho e faça o download da lista de materiais para o ano letivo de ${academicYear}.`}
       />
 
       <main className="flex-1 pb-24">
         <div className="max-w-6xl mx-auto px-6">
           <div className="mt-12">
-            {hasUnavailable && <MaterialsNotice />}
+            {hasUnavailable && <MaterialsNotice year={academicYear} />}
             <MaterialsGroupsList initialGroups={grupos} loading={isLoading} />
             <div className="mt-16 text-center text-sm text-slate-400 space-y-1">
               <p>Dúvidas sobre a lista de materiais? Entre em contato com a secretaria.</p>
