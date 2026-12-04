@@ -35,7 +35,7 @@ export const SASAccessCards = () => {
           </a>
           <div className="flex gap-3">
             <a
-              href="https://play.google.com/store/search?q=sas%20aluno%5D&c=apps"
+              href="https://play.google.com/store/search?q=sas%20aluno&c=apps"
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 flex items-center justify-center gap-2 bg-slate-900 hover:bg-black text-white font-bold py-3 px-4 rounded-xl transition-colors shadow-md text-sm cursor-pointer"

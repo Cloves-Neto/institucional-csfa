@@ -53,7 +53,7 @@ export const ensinoFundamental1Activities: ActivityItem[] = [
   {
     title: 'Informática',
     desc: 'O uso da tecnologia aplicada aos estudos, nos leva a perceber o quanto pode ser acelerado o processo de escrita e leitura do aluno. Criação de textos, apresentações, jogos de raciocínio, transmitem ao aluno o conhecimento que ele necessita para melhorar o seu desempenho em sala de aula.',
-    image: '/ensino-fundamental/laboratorio.jpg',
+    image: '/segmentos/laboratorio.jpg',
     reversed: false,
   },
   {
@@ -107,7 +107,7 @@ export const ensinoMedioActivities: ActivityItem[] = [
   {
     title: 'Laboratório de Redação',
     desc: 'O ato de escrever constitui um importante meio de comunicação, além de ser fundamental para o ingresso em uma universidade ou até mesmo em uma empresa. Por isso, o colégio disponibiliza o Laboratório de Redação, um importante instrumento para o bom resultado nos exames classificatórios pelos quais irão passar os alunos da 3ª série do Ensino Médio.',
-    image: '/ensino-fundamental/laboratorio.jpg',
+    image: '/segmentos/laboratorio.jpg',
     reversed: false,
   },
   {
@@ -240,48 +240,4 @@ export const ensinoPolivalenteSegment: SegmentConfig = {
     { title: 'Lazer e Sociabilidade', description: 'Atividades esportivas, artísticas e cursos de férias lúdicos.' },
   ],
   activities: ensinoPolivalenteActivities,
-};
-
-export const aulaRoboticaActivities: ActivityItem[] = [
-  {
-    title: 'Montagem e Prototipagem LEGO® Education',
-    desc: 'Em parceria com a VIA Maker, os alunos colocam a mão na massa montando protótipos e mecanismos motorizados com kits LEGO® Education adequados a cada faixa etária. A construção prática transforma conceitos abstratos de física, mecânica e engenharia em descobertas concretas e divertidas.',
-    image: '/posts/post-1-robotica.jpg',
-    reversed: false,
-  },
-  {
-    title: 'Programação e Pensamento Computacional',
-    desc: 'Após a montagem estrutural, os estudantes dão vida aos robôs por meio da programação lógica. De blocos visuais intuitivos até algoritmos estruturados, cada aula exercita o sequenciamento de comandos, a análise de sensores e a tomada de decisão autônoma.',
-    image: '/segmentos/informatica.jpg',
-    reversed: true,
-  },
-  {
-    title: 'Metodologia STEAM e Cultura Maker',
-    desc: 'As aulas integram Ciências, Tecnologia, Engenharia, Artes e Matemática (STEAM) em projetos interdisciplinares conectados ao cotidiano. Os alunos levantam hipóteses, testam soluções, aprendem com os ajustes e desenvolvem autonomia investigativa.',
-    image: '/segmentos/lab-ciencias.jpg',
-    reversed: false,
-  },
-  {
-    title: 'Torneios Internos e Trabalho em Equipe',
-    desc: 'Nos desafios colaborativos e torneios internos de robótica promovidos pelo colégio, as turmas dividem responsabilidades — engenharia, programação e estratégia — fortalecendo a comunicação, a liderança compartilhada, a resiliência e o respeito mútuo.',
-    image: '/segmentos/projeto-pedagogico.jpg',
-    reversed: true,
-  },
-];
-
-export const aulaRoboticaSegment: SegmentConfig = {
-  eyebrow: 'Grade Curricular · VIA Maker & LEGO® Education',
-  title: <>Aula de <span className="text-brand-blue">Robótica</span></>,
-  subtitle: 'Aprendizagem prática (mão na massa) que desperta o raciocínio lógico, a criatividade e a inovação tecnológica em nossos alunos.',
-  paragraphs: [
-    'No Colégio São Francisco de Assis, a Robótica Educacional integra a matriz curricular em parceria com a VIA Maker e soluções LEGO® Education, proporcionando uma vivência tecnológica contínua que acompanha a evolução cognitiva de cada etapa escolar.',
-    'Por meio da metodologia STEAM e da aprendizagem baseada em projetos, nossos estudantes são desafiados a investigar problemas reais, projetar protótipos, programar movimentos e trabalhar de forma colaborativa, desenvolvendo competências essenciais para o século XXI.',
-  ],
-  pillarsTitle: 'Pilares da Robótica Educacional',
-  pillars: [
-    { title: 'Pensamento Computacional', description: 'Lógica de programação, algoritmos e resolução estruturada de problemas.' },
-    { title: 'Cultura Maker e STEAM', description: 'Integração prática entre ciências, engenharia, matemática e criatividade.' },
-    { title: 'Colaboração e Protagonismo', description: 'Trabalho em equipe, autonomia, resiliência e torneios internos.' },
-  ],
-  activities: aulaRoboticaActivities,
 };

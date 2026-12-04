@@ -8,6 +8,7 @@ export * from './components/ExtracurricularsGrid';
 export * from './components/ExtracurricularsEnrollmentInfo';
 export * from './components/TechEducationPracticeBanner';
 export * from './components/TechEducationCurriculumGrid';
+export * from './components/TechEducationRoboticsSection';
 export * from './components/TechEducationTournamentsCard';
 export * from './components/SASIntroBanner';
 export * from './components/SASResourcesGrid';

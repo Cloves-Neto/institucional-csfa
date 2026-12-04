@@ -8,8 +8,19 @@ function normalizeText(value?: string): string {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
+    .replace(/[_–—()\-]/g, " ")
     .replace(/\b(ensino\s+medio|ens\.\s*medio|em|ensino\s+fundamental\s*(i|ii|1|2)?|fund\.\s*(i|ii|1|2)?|ef\s*(i|ii|1|2)?)\b/g, "")
-    .replace(/[-–—_()]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function normalizeSegmentRaw(value?: string): string {
+  if (!value) return "";
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[_–—-]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -30,12 +41,15 @@ function isGradeMatch(dbGrade?: string, dbTitle?: string, turmaSerie?: string, t
     return true;
   }
 
-  // Handle Pré I <-> Jardim I and Pré II <-> Jardim II equivalences
+  // Handle Pré I <-> Jardim I, Pré II <-> Jardim II e séries do Ensino Médio
   const aliases: Record<string, string[]> = {
     "jardim i": ["pre i", "pre 1", "jardim 1"],
     "jardim ii": ["pre ii", "pre 2", "jardim 2"],
     "maternal i": ["maternal 1"],
     "maternal ii": ["maternal 2"],
+    "1a serie": ["1o ano", "1 ano", "1 serie"],
+    "2a serie": ["2o ano", "2 ano", "2 serie"],
+    "3a serie": ["3o ano", "3 ano", "3 serie"],
   };
 
   const extraMatches = aliases[normSerie] || [];
@@ -54,14 +68,14 @@ function isGradeMatch(dbGrade?: string, dbTitle?: string, turmaSerie?: string, t
 
 function isSegmentCompatible(dbSegment?: string, grupoLabel?: string): boolean {
   if (!dbSegment || !grupoLabel) return true;
-  const s = normalizeText(dbSegment);
-  const g = normalizeText(grupoLabel);
+  const s = normalizeSegmentRaw(dbSegment);
+  const g = normalizeSegmentRaw(grupoLabel);
   if (!s) return true;
   if (s.includes("infantil") && g.includes("infantil")) return true;
   if ((s.includes("iniciais") || s.includes("fundamental 1") || s.includes("fundamental i") || s === "ef1") && g.includes("iniciais")) return true;
   if ((s.includes("finais") || s.includes("fundamental 2") || s.includes("fundamental ii") || s === "ef2") && g.includes("finais")) return true;
   if ((s.includes("medio") || s === "em") && g.includes("medio")) return true;
-  return true;
+  return false;
 }
 
 export class MaterialsService {
@@ -73,12 +87,11 @@ export class MaterialsService {
 
   async getAll(params?: { academicYear?: number; segment?: string }): Promise<SchoolMaterialItem[]> {
     try {
-      const res = await this.client.get<any>("/materials", {
-        params: {
-          academicYear: params?.academicYear ?? 2026,
-          segment: params?.segment,
-        },
-      });
+      const queryParams: Record<string, string | number> = {};
+      if (params?.academicYear !== undefined) queryParams.academicYear = params.academicYear;
+      if (params?.segment) queryParams.segment = params.segment;
+
+      const res = await this.client.get<any>("/materials", { params: queryParams });
       const list = Array.isArray(res) ? res : res?.data || [];
       return Array.isArray(list) ? list : [];
     } catch {
@@ -86,49 +99,70 @@ export class MaterialsService {
     }
   }
 
-  async getFormattedGroups(): Promise<MaterialGrupo[]> {
+  async getFormattedGroupsWithYear(): Promise<{ groups: MaterialGrupo[]; academicYear: number }> {
+    const fallbackYear = new Date().getFullYear();
     try {
-      const dbMaterials = await this.getAll({ academicYear: 2026 });
+      const allMaterials = await this.getAll();
+      const activeMaterials = allMaterials.filter((m) => m.isActive !== false);
 
-      if (!dbMaterials || dbMaterials.length === 0) {
-        return gruposMateriais.map((g) => ({
-          ...g,
-          turmas: g.turmas.map((t) => ({ ...t, disponivel: Boolean(t.href) })),
-        }));
+      if (activeMaterials.length === 0) {
+        return {
+          academicYear: fallbackYear,
+          groups: gruposMateriais.map((g) => ({
+            ...g,
+            turmas: g.turmas.map((t) => ({ ...t, disponivel: Boolean(t.href) })),
+          })),
+        };
       }
 
-      // Map base groups and attach remote fileUrl if present
-      return gruposMateriais.map((grupo) => ({
-        ...grupo,
-        turmas: grupo.turmas.map((turma) => {
-          const match = dbMaterials.find(
-            (m) =>
-              m.isActive !== false &&
-              isSegmentCompatible(m.segment, grupo.label) &&
-              isGradeMatch(m.grade, m.title, turma.serie, turma.label)
-          );
+      const targetYear = Math.max(
+        ...activeMaterials.map((m) => Number(m.academicYear) || fallbackYear)
+      );
+      const yearMaterials = activeMaterials.filter(
+        (m) => (Number(m.academicYear) || fallbackYear) === targetYear
+      );
 
-          if (match && match.fileUrl) {
+      return {
+        academicYear: targetYear,
+        groups: gruposMateriais.map((grupo) => ({
+          ...grupo,
+          turmas: grupo.turmas.map((turma) => {
+            const match = yearMaterials.find(
+              (m) =>
+                isSegmentCompatible(m.segment, grupo.label) &&
+                isGradeMatch(m.grade, m.title, turma.serie, turma.label)
+            );
+
+            if (match && match.fileUrl) {
+              return {
+                ...turma,
+                href: match.fileUrl,
+                disponivel: true,
+                id: match.id,
+              };
+            }
+
             return {
               ...turma,
-              href: match.fileUrl,
-              disponivel: true,
-              id: match.id,
+              disponivel: Boolean(turma.href),
             };
-          }
-
-          return {
-            ...turma,
-            disponivel: Boolean(turma.href),
-          };
-        }),
-      }));
+          }),
+        })),
+      };
     } catch {
-      return gruposMateriais.map((g) => ({
-        ...g,
-        turmas: g.turmas.map((t) => ({ ...t, disponivel: Boolean(t.href) })),
-      }));
+      return {
+        academicYear: fallbackYear,
+        groups: gruposMateriais.map((g) => ({
+          ...g,
+          turmas: g.turmas.map((t) => ({ ...t, disponivel: Boolean(t.href) })),
+        })),
+      };
     }
+  }
+
+  async getFormattedGroups(): Promise<MaterialGrupo[]> {
+    const result = await this.getFormattedGroupsWithYear();
+    return result.groups;
   }
 }
 
