@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '@iconify/react';
+import { envConfig } from '@/core/config/env.config';
 import { cn } from '../../lib/utils';
 
 interface DropdownItem {
@@ -123,7 +124,6 @@ export const Header = () => {
     { label: 'Anos Finais', href: '/ensino-fundamental-2' },
     { label: 'Ensino Médio', href: '/ensino-medio' },
     { label: 'Ensino Polivalente', href: '/ensino-polivalente' },
-    { label: 'Aula de Robótica', href: '/aula-de-robotica' },
   ];
 
   const diferenciaisItems: DropdownItem[] = [
@@ -136,6 +136,7 @@ export const Header = () => {
     { label: 'Sobre Nós', href: '/sobre' },
     { label: 'Proposta Pedagógica', href: '/proposta-pedagogica' },
     { label: 'Sistema de Ensino', href: '/sistema-educacional' },
+    { label: 'Galeria de Fotos', href: '/galeria' },
   ];
 
   const servicosItems: DropdownItem[] = [
@@ -153,13 +154,13 @@ export const Header = () => {
     { label: 'Cantina', icon: <Icon icon="lucide:coffee" />, href: 'https://app.gdsschool.com.br/colsaofrancisco' },
     { label: 'Diário Eletrônico', icon: <Icon icon="lucide:book-check" />, href: 'https://siga03.activesoft.com.br/login/?instituicao=FRANCISCODEASSIS' },
     { label: 'Corporativo', icon: <Icon icon="lucide:mail" />, href: 'https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com/mail/&hd=colsaofrancisco.com.br&service=mail&flowName=GlifWebSignIn' },
-    { label: 'Sistema CSFA', icon: <Icon icon="lucide:layout-dashboard" />, href: import.meta.env.VITE_CMS_URL || 'https://csfa.colsaofrancisco.com.br/login' },
+    { label: 'Sistema CSFA', icon: <Icon icon="lucide:layout-dashboard" />, href: envConfig.cms.loginUrl },
   ];
 
   return (
     <header className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-      isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm py-3" : "bg-white py-5"
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-sky-100/70",
+      isScrolled ? "bg-white/95 backdrop-blur-md shadow-xs py-2.5" : "bg-white py-3.5"
     )}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
@@ -168,7 +169,7 @@ export const Header = () => {
           <Link to="/" className="flex items-center gap-2">
             <span className="text-2xl font-black text-brand-navy tracking-widest flex items-center gap-1">
               CSFA
-              <span className="w-2 h-2 rounded-full bg-brand-yellow"></span>
+              <span className="w-2 h-2 rounded-full bg-brand-blue"></span>
             </span>
           </Link>
 

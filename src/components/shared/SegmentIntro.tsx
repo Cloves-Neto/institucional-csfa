@@ -73,7 +73,7 @@ export const SegmentIntro: React.FC<SegmentIntroProps> = ({
         <div className="mt-16">
           {pillarsTitle && (
             <div className="flex items-center gap-3 mb-8">
-              <span className="w-2 h-8 rounded-full bg-brand-yellow" />
+              <span className="w-2 h-8 rounded-full bg-brand-blue" />
               <h3 className="text-xl sm:text-2xl font-black text-brand-navy tracking-tight">
                 {pillarsTitle}
               </h3>
@@ -86,7 +86,7 @@ export const SegmentIntro: React.FC<SegmentIntroProps> = ({
                 key={idx}
                 className="bg-slate-50 hover:bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 hover:border-brand-blue/20 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col gap-3"
               >
-                <div className="w-11 h-11 rounded-2xl bg-brand-navy text-brand-yellow flex items-center justify-center font-black text-sm shadow-sm">
+                <div className="w-11 h-11 rounded-2xl bg-brand-blue/10 text-brand-blue border border-brand-blue/20 flex items-center justify-center font-black text-sm shadow-xs">
                   <Icon icon="lucide:check-circle-2" className="w-5 h-5" />
                 </div>
                 <h4 className="text-lg font-bold text-brand-navy">
