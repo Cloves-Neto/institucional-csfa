@@ -15,9 +15,9 @@ export const AdmissionsForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  // Calcula limites de data (3 a 19 anos)
+  // Calcula limites de data (0 a 19 anos: Berçário ao Ensino Médio)
   const hoje = new Date();
-  const maxDate = new Date(hoje.getFullYear() - 3, hoje.getMonth(), hoje.getDate()).toISOString().split('T')[0];
+  const maxDate = hoje.toISOString().split('T')[0];
   const minDate = new Date(hoje.getFullYear() - 19, hoje.getMonth(), hoje.getDate()).toISOString().split('T')[0];
 
   useEffect(() => {
@@ -164,7 +164,7 @@ export const AdmissionsForm = () => {
                 onChange={(e) => setDataNasc(e.target.value)}
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-blue/50 focus:border-brand-blue transition-all text-slate-600 text-sm" 
               />
-              <p className="text-xs text-brand-blue mt-1 font-medium">Idade permitida: 3 a 19 anos.</p>
+              <p className="text-xs text-brand-blue mt-1 font-medium">Idade permitida: 0 a 19 anos (Berçário ao Ensino Médio).</p>
             </div>
 
             <div className="space-y-1.5">
