@@ -21,7 +21,7 @@ export const CalendarSection: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-12 mt-12">
-      <CalendarHeaderBanner />
+      <CalendarHeaderBanner year={viewYear} />
       <InteractiveCalendar
         viewYear={viewYear}
         viewMonth={viewMonth}

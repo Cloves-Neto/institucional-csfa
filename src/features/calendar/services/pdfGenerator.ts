@@ -1,4 +1,15 @@
 import { calendarService } from "./calendar.service";
+import { getHolidaysForYear } from "../data/holidays.data";
+
+function escapeHtml(text?: string | null): string {
+  if (!text) return "";
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 function parseLocalDate(dateStr: string): Date {
   const clean = (dateStr || "2026-01-01").split("T")[0];
@@ -9,12 +20,24 @@ function parseLocalDate(dateStr: string): Date {
   return new Date(year, month - 1, day);
 }
 
-export async function downloadDynamicCalendarPdf(year: number = 2026) {
+export async function downloadDynamicCalendarPdf(year: number = new Date().getFullYear()) {
   try {
-    const events = await calendarService.getAll();
-    
-    // Sort events by date ascending
-    const sortedEvents = [...events].sort((a, b) => parseLocalDate(a.date).getTime() - parseLocalDate(b.date).getTime());
+    const apiEvents = await calendarService.getAll();
+    const yearHolidays = getHolidaysForYear(year);
+
+    const yearApiEvents = apiEvents.filter(
+      (ev) => parseLocalDate(ev.date).getFullYear() === year
+    );
+    const holidayEvents = Object.entries(yearHolidays).map(([date, info]) => ({
+      date,
+      title: `Feriado: ${info.label}`,
+      time: "",
+      description: "",
+    }));
+
+    const sortedEvents = [...yearApiEvents, ...holidayEvents].sort(
+      (a, b) => parseLocalDate(a.date).getTime() - parseLocalDate(b.date).getTime()
+    );
 
     // Group events by Month
     const monthsMap: { [monthName: string]: any[] } = {};
@@ -186,9 +209,9 @@ export async function downloadDynamicCalendarPdf(year: number = 2026) {
                                 <div class="event-item">
                                   <span class="event-date">${day}/${(monthNames.indexOf(m) + 1).toString().padStart(2, "0")}</span>
                                   <div>
-                                    <span class="event-name">${ev.title}</span>
-                                    ${ev.time ? `<span class="event-time">(${ev.time})</span>` : ""}
-                                    ${ev.description ? `<div style="font-size: 9px; color: #64748b;">${ev.description}</div>` : ""}
+                                    <span class="event-name">${escapeHtml(ev.title)}</span>
+                                    ${ev.time ? `<span class="event-time">(${escapeHtml(ev.time)})</span>` : ""}
+                                    ${ev.description ? `<div style="font-size: 9px; color: #64748b;">${escapeHtml(ev.description)}</div>` : ""}
                                   </div>
                                 </div>
                               `;

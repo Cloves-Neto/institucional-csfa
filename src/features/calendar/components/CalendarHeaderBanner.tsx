@@ -1,7 +1,11 @@
 import { Icon } from '@iconify/react';
 import { downloadDynamicCalendarPdf } from '../services/pdfGenerator';
 
-export const CalendarHeaderBanner = () => {
+interface CalendarHeaderBannerProps {
+  year?: number;
+}
+
+export const CalendarHeaderBanner = ({ year = new Date().getFullYear() }: CalendarHeaderBannerProps) => {
   return (
     <div className="bg-brand-navy rounded-3xl p-8 md:p-12 text-center text-white relative overflow-hidden shadow-xl">
       <div className="absolute top-0 right-0 w-64 h-64 bg-brand-blue/20 rounded-full blur-[80px] pointer-events-none -mr-10 -mt-10" />
@@ -20,11 +24,11 @@ export const CalendarHeaderBanner = () => {
         </p>
         <div className="mt-4">
           <button
-            onClick={() => downloadDynamicCalendarPdf(2026)}
+            onClick={() => downloadDynamicCalendarPdf(year)}
             className="inline-flex items-center gap-2 bg-brand-blue hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-xl transition-colors cursor-pointer shadow-md"
           >
             <Icon icon="lucide:download" className="w-5 h-5" />
-            Baixar Calendário PDF (Dinâmico)
+            Baixar Calendário PDF ({year})
           </button>
         </div>
       </div>

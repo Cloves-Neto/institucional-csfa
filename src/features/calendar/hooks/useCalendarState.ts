@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { feriados2026, defaultColegioEventos } from '../data/holidays.data';
+import { getHolidaysForYear, defaultColegioEventos } from '../data/holidays.data';
 import { calendarService } from '../services/calendar.service';
 import type { CalendarEventItem } from '../types/calendar.types';
 
@@ -73,23 +73,25 @@ export const useCalendarState = () => {
     ? dynamicEventsMap
     : defaultColegioEventos;
 
+  const yearHolidays = getHolidaysForYear(viewYear);
+
   const selectedEvents = selectedDate
     ? [
         ...(mergedEventsMap[selectedDate] ?? []),
-        ...(feriados2026[selectedDate]
-          ? [{ label: feriados2026[selectedDate].label, cor: '#ef4444' }]
+        ...(yearHolidays[selectedDate]
+          ? [{ label: yearHolidays[selectedDate].label, cor: '#ef4444' }]
           : []),
       ]
     : [];
 
   const allCalendarKeys = Array.from(
-    new Set([...Object.keys(feriados2026), ...Object.keys(mergedEventsMap)])
+    new Set([...Object.keys(yearHolidays), ...Object.keys(mergedEventsMap)])
   );
 
   const combinedCalendarMap: Record<string, Array<{ label: string; cor: string; description?: string; time?: string }>> = {};
 
   allCalendarKeys.forEach((key) => {
-    const feriado = feriados2026[key];
+    const feriado = yearHolidays[key];
     const eventos = mergedEventsMap[key];
 
     if (feriado && eventos && eventos.length > 0) {
