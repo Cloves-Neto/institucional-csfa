@@ -4,6 +4,10 @@ import type { BlogPost, PaginatedBlogPosts } from "../types/blog.types";
 const FALLBACK_POSTS: BlogPost[] = [];
 const DEFAULT_TAGS = ["Institucional", "Tecnologia", "Esportes", "Acadêmico", "Pastoral"];
 
+function stripHtml(html: string): string {
+  return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+}
+
 export interface GetPostsParams {
   search?: string;
   tag?: string;
@@ -41,7 +45,11 @@ export class BlogService {
       id: raw.id,
       title: raw.title,
       slug: raw.slug || String(raw.id),
-      excerpt: raw.excerpt || (raw.content ? raw.content.slice(0, 160) + "..." : ""),
+      excerpt:
+        raw.excerpt ||
+        (raw.content
+          ? `${stripHtml(raw.content).slice(0, 160)}...`
+          : ""),
       content: raw.content || "",
       coverImageId: raw.coverImageId || raw.coverImage || "/posts/post-1-robotica.jpg",
       date:
@@ -57,6 +65,7 @@ export class BlogService {
       views: raw.views ?? 0,
       published: raw.published !== false && raw.status !== "DRAFT" && raw.status !== "PENDING_REVIEW",
       tags: raw.tags,
+      album: raw.album ?? null,
     };
   }
 

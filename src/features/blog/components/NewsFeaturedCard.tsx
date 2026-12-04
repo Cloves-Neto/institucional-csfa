@@ -20,7 +20,7 @@ export function NewsFeaturedCard({ post }: NewsFeaturedCardProps) {
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
           <div className="absolute top-4 left-4">
-            <span className="px-3.5 py-1.5 rounded-full text-xs font-black bg-brand-yellow text-brand-navy shadow-md">
+            <span className="px-3.5 py-1.5 rounded-full text-xs font-black bg-brand-blue text-white shadow-md">
               ★ Matéria em Destaque
             </span>
           </div>

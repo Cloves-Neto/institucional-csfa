@@ -20,19 +20,38 @@ export function useNewsDetail(slug: string | undefined) {
 
     blogService
       .getByIdOrSlug(slug)
-      .then((data) => {
-        if (active) setPost(data);
+      .then(async (data) => {
+        if (!active) return;
+        setPost(data);
+
+        const sameTagPosts = data?.tag
+          ? await blogService.getAll({ tag: data.tag, limit: 4 })
+          : [];
+        const filteredSameTag = sameTagPosts.filter(
+          (p) => p.slug !== slug && String(p.id) !== slug
+        );
+
+        if (filteredSameTag.length >= 3) {
+          if (active) setRelatedPosts(filteredSameTag.slice(0, 3));
+          return;
+        }
+
+        const recent = await blogService.getAll({ limit: 4 });
+        if (!active) return;
+        const merged = [
+          ...filteredSameTag,
+          ...recent.filter(
+            (p) =>
+              p.slug !== slug &&
+              String(p.id) !== slug &&
+              !filteredSameTag.some((existing) => existing.id === p.id)
+          ),
+        ];
+        setRelatedPosts(merged.slice(0, 3));
       })
       .finally(() => {
         if (active) setIsLoading(false);
       });
-
-    blogService.getAll({ limit: 4 }).then((all) => {
-      if (!active) return;
-      setRelatedPosts(
-        all.filter((p) => p.slug !== slug && String(p.id) !== slug).slice(0, 3)
-      );
-    });
 
     return () => {
       active = false;

@@ -12,6 +12,12 @@ export interface BlogPost {
   category?: string;
   published?: boolean;
   tags?: Array<{ tag: { id: string; name: string; slug: string; color?: string } }>;
+  album?: {
+    id: string;
+    slug: string;
+    title: string;
+    photos: Array<{ id: string; url: string; caption?: string | null }>;
+  } | null;
 }
 
 export interface BlogPaginationMeta {
