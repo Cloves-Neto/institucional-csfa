@@ -62,6 +62,7 @@ export const Footer = () => {
               <li><Link to="/biblioteca" className="text-sm text-blue-100/85 hover:text-white transition-colors">Biblioteca CSFA</Link></li>
               <li><Link to="/portal-sas" className="text-sm text-blue-100/85 hover:text-white transition-colors">Portal SAS Educação</Link></li>
               <li><Link to="/sistema-educacional" className="text-sm text-blue-100/85 hover:text-white transition-colors">Metodologia de Ensino</Link></li>
+              <li><Link to="/aula-de-robotica" className="text-sm text-blue-100/85 hover:text-white transition-colors">Aulas de Robótica</Link></li>
             </ul>
           </div>
 

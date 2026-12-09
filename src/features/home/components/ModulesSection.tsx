@@ -14,7 +14,7 @@ const modules = [
   {
     step: '02',
     stage: '1º ao 5º Ano',
-    title: 'Ensino Fundamental I',
+    title: 'Anos Iniciais',
     desc: 'Consolidação da alfabetização, raciocínio lógico e autonomia nos hábitos de estudo.',
     icon: 'lucide:book-open',
     link: '/ensino-fundamental-1',
@@ -22,7 +22,7 @@ const modules = [
   {
     step: '03',
     stage: '6º ao 9º Ano',
-    title: 'Ensino Fundamental II',
+    title: 'Anos Finais',
     desc: 'Aprofundamento disciplinar, pensamento crítico, metodologias ativas e projetos interdisciplinares.',
     icon: 'lucide:compass',
     link: '/ensino-fundamental-2',

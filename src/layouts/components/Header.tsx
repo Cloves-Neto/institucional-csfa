@@ -128,6 +128,7 @@ export const Header = () => {
 
   const diferenciaisItems: DropdownItem[] = [
     { label: 'Extracurriculares', href: '/extracurriculares' },
+    { label: 'Aulas de Robótica', href: '/aula-de-robotica' },
     { label: 'Tecnologia Educacional', href: '/tecnologia-educacional' },
     { label: 'Portal SAS', href: '/portal-sas' },
   ];
