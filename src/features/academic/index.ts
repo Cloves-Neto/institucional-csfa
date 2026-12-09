@@ -19,6 +19,7 @@ export * from './components/SASAccessCards';
 export * from './components/SASQRCodeSteps';
 export * from './components/MaterialsNotice';
 export * from './components/MaterialsGroupsList';
+export * from './hooks/useAcademicMaterials';
 export * from './services/materials.service';
 export * from './types/material.types';
 
