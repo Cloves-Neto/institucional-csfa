@@ -12,10 +12,16 @@ export const Footer = () => {
 
           {/* Logo and About */}
           <div className="flex flex-col items-start gap-4">
-            <span className="text-3xl font-black text-white tracking-widest mb-1 flex items-center gap-1.5">
-              CSFA
-              <span className="w-2.5 h-2.5 rounded-full bg-brand-blue"></span>
-            </span>
+            <div className="flex items-center gap-3.5 mb-1">
+              <img
+                src="/logo-white.svg"
+                alt="Logo Colégio São Francisco de Assis"
+                className="w-20 h-20 object-contain shrink-0"
+              />
+              <span className="text-3xl font-black text-white tracking-widest">
+                CSFA
+              </span>
+            </div>
             <p className="text-sm text-blue-100/85 leading-relaxed">
               Formando cidadãos do futuro com excelência, valores franciscanos e dedicação integral desde 1985.
             </p>

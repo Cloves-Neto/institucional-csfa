@@ -4,14 +4,14 @@
   /* Cores da Marca: Azul Claro principal, Branco base e Azul Escuro complementar */
   --color-brand-blue: #44abff;
   --color-brand-sky: #e0f2fe;
-  --color-brand-navy: #0f1e36;
+  --color-brand-navy: #0d1931;
   --color-brand-white: #ffffff;
 
   /* Aliases semânticos */
   --color-brand-primary: #44abff;
   --color-brand-accent: #44abff;
   --color-brand-light: #e0f2fe;
-  --color-brand-dark: #0f1e36;
+  --color-brand-dark: #0d1931;
 }
 
 :root {
@@ -88,7 +88,7 @@ body {
 .prose h2,
 .prose h3,
 .prose h4 {
-  color: #0f1e36;
+  color: #0d1931;
   font-weight: 800;
   line-height: 1.3;
   margin-top: 1.5rem;

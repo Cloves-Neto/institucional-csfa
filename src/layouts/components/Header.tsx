@@ -128,7 +128,6 @@ export const Header = () => {
 
   const diferenciaisItems: DropdownItem[] = [
     { label: 'Extracurriculares', href: '/extracurriculares' },
-    { label: 'Aulas de Robótica', href: '/aula-de-robotica' },
     { label: 'Tecnologia Educacional', href: '/tecnologia-educacional' },
     { label: 'Portal SAS', href: '/portal-sas' },
   ];
@@ -150,7 +149,7 @@ export const Header = () => {
   const restritaItems: DropdownItem[] = [
     { label: 'Sala de Aula', icon: <Icon icon="lucide:monitor-play" />, href: 'https://accounts.google.com/v3/signin/identifier?continue=https://classroom.google.com/h/st&followup=https://classroom.google.com/h/&hd=aluno.colsaofrancisco.com.br&st&passive=1209600&service=classroom&flowName=GlifWebSignIn&flowEntry=ServiceLogin' },
     { label: 'Área dos Pais', icon: <Icon icon="lucide:users" />, href: 'https://siga03.activesoft.com.br/login/?instituicao=FRANCISCODEASSIS' },
-    { label: 'SAS Aluno', icon: <Icon icon="lucide:graduation-cap" />, href: 'https://siga03.activesoft.com.br/login/?instituicao=FRANCISCODEASSIS' },
+    { label: 'SAS Aluno', icon: <Icon icon="lucide:graduation-cap" />, href: 'https://app.portalsaseducacao.com.br/entrar/' },
     { label: 'E-mail Aluno', icon: <Icon icon="lucide:mail" />, href: 'https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com/mail/&hd=aluno.colsaofrancisco.com.br&service=mail&flowName=GlifWebSignIn' },
     { label: 'Cantina', icon: <Icon icon="lucide:coffee" />, href: 'https://app.gdsschool.com.br/colsaofrancisco' },
     { label: 'Diário Eletrônico', icon: <Icon icon="lucide:book-check" />, href: 'https://siga03.activesoft.com.br/login/?instituicao=FRANCISCODEASSIS' },
@@ -160,17 +159,21 @@ export const Header = () => {
 
   return (
     <header className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-sky-100/70",
+      "fixed top-0 left-0 right-0 z-[100] transition-all duration-300 border-b border-sky-100/70",
       isScrolled ? "bg-white/95 backdrop-blur-md shadow-xs py-2.5" : "bg-white py-3.5"
     )}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <span className="text-2xl font-black text-brand-navy tracking-widest flex items-center gap-1">
+          <Link to="/" className="flex items-center gap-2.5">
+            <img
+              src="/logo-symbol-blue-bold.svg"
+              alt="Logo Colégio São Francisco de Assis"
+              className="h-10 w-auto object-contain shrink-0"
+            />
+            <span className="text-2xl font-black text-brand-navy tracking-widest">
               CSFA
-              <span className="w-2 h-2 rounded-full bg-brand-blue"></span>
             </span>
           </Link>
 
@@ -188,14 +191,14 @@ export const Header = () => {
             />
 
             <NavDropdown 
-              label={<span className="flex items-center gap-2"><Icon icon="lucide:star" className="w-4 h-4" /> Diferenciais</span>}
+              label={<span className="flex items-center gap-2"><Icon icon="lucide:star" className="w-4 h-4" /> Extras</span>}
               items={diferenciaisItems} 
               isOpen={activeDropdown === 'diferenciais'} 
               onToggle={(e) => toggleDropdown('diferenciais', e)} 
             />
 
             <NavDropdown 
-              label={<span className="flex items-center gap-2"><Icon icon="lucide:building" className="w-4 h-4" /> Institucional</span>}
+              label={<span className="flex items-center gap-2"><Icon icon="lucide:building" className="w-4 h-4" /> Sobre</span>}
               items={institucionalItems} 
               isOpen={activeDropdown === 'institucional'} 
               onToggle={(e) => toggleDropdown('institucional', e)} 
@@ -209,7 +212,7 @@ export const Header = () => {
             />
 
             <Link to="/noticias" className="px-4 py-2 text-sm font-medium text-brand-navy hover:text-brand-blue transition-colors flex items-center gap-2">
-              <Icon icon="lucide:newspaper" className="w-4 h-4" /> Acontece CSFA
+              <Icon icon="lucide:newspaper" className="w-4 h-4" /> Acontece
             </Link>
 
             <Link to="/contato" className="px-4 py-2 text-sm font-medium text-brand-navy hover:text-brand-blue transition-colors flex items-center gap-2">
@@ -265,7 +268,7 @@ export const Header = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-full bg-white border-b border-slate-100 shadow-xl max-h-[85vh] overflow-y-auto px-6 py-6 animate-in slide-in-from-top duration-300">
+        <div className="lg:hidden absolute inset-x-0 top-full z-[100] bg-white border-b border-slate-100 shadow-xl max-h-[85vh] overflow-y-auto px-6 py-6 animate-in slide-in-from-top duration-300">
           <nav className="flex flex-col gap-2">
             <Link 
               to="/" 
@@ -285,7 +288,7 @@ export const Header = () => {
             />
 
             <NavDropdown 
-              label={<span className="flex items-center gap-2"><Icon icon="lucide:star" className="w-5 h-5" /> Diferenciais</span>}
+              label={<span className="flex items-center gap-2"><Icon icon="lucide:star" className="w-5 h-5" /> Extras</span>}
               items={diferenciaisItems} 
               isOpen={activeDropdown === 'mobile-diferenciais'} 
               onToggle={(e) => toggleDropdown('mobile-diferenciais', e)} 
@@ -294,7 +297,7 @@ export const Header = () => {
             />
 
             <NavDropdown 
-              label={<span className="flex items-center gap-2"><Icon icon="lucide:building" className="w-5 h-5" /> Institucional</span>}
+              label={<span className="flex items-center gap-2"><Icon icon="lucide:building" className="w-5 h-5" /> Sobre</span>}
               items={institucionalItems} 
               isOpen={activeDropdown === 'mobile-institucional'} 
               onToggle={(e) => toggleDropdown('mobile-institucional', e)} 
@@ -325,7 +328,7 @@ export const Header = () => {
               onClick={() => setMobileMenuOpen(false)}
               className="py-4 text-lg font-medium text-brand-navy border-b border-slate-100 flex items-center gap-2"
             >
-              <Icon icon="lucide:newspaper" className="w-5 h-5" /> Acontece CSFA
+              <Icon icon="lucide:newspaper" className="w-5 h-5" /> Acontece
             </Link>
 
             <Link 
