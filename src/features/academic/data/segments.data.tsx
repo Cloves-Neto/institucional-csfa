@@ -12,6 +12,14 @@ export interface SegmentPillar {
   description: string;
 }
 
+export interface SegmentStudyTool {
+  name: string;
+  logo: string;
+  description: string;
+  badge?: string;
+  href?: string;
+}
+
 export interface SegmentConfig {
   eyebrow?: string;
   title: React.ReactNode;
@@ -20,6 +28,7 @@ export interface SegmentConfig {
   pillarsTitle: string;
   pillars: SegmentPillar[];
   activities: ActivityItem[];
+  studyTools?: SegmentStudyTool[];
 }
 
 export const educacaoInfantilActivities: ActivityItem[] = [
@@ -172,6 +181,32 @@ export const educacaoInfantilSegment: SegmentConfig = {
     { title: 'Preparação Integral', description: 'Prontidão total para o Ensino Fundamental.' },
   ],
   activities: educacaoInfantilActivities,
+  studyTools: [
+    {
+      name: 'Eureka! SAS',
+      logo: '/partners/eureka.png',
+      badge: 'Educação Infantil · SAS',
+      description:
+        'Ambiente lúdico e interativo do SAS Educação pensado especialmente para a Educação Infantil, com histórias, jogos e descobertas que estimulam a curiosidade.',
+      href: '/portal-sas',
+    },
+    {
+      name: 'SAS Educação',
+      logo: '/partners/sas.png',
+      badge: 'Sistema de Ensino',
+      description:
+        'Material didático estruturado para a primeira infância, integrando linguagens artísticas, corporais e raciocínio lógico.',
+      href: '/portal-sas',
+    },
+    {
+      name: 'VIA Maker · LEGO® Education',
+      logo: '/partners/maker.png',
+      badge: 'Cultura Maker & Robótica',
+      description:
+        'Primeiros contatos com montagem, coordenação motora, criatividade e trabalho em equipe de forma lúdica.',
+      href: '/aula-de-robotica',
+    },
+  ],
 };
 
 export const ensinoFundamental1Segment: SegmentConfig = {
@@ -189,6 +224,32 @@ export const ensinoFundamental1Segment: SegmentConfig = {
     { title: 'Sensibilidade social', description: 'Ações solidárias e atuação responsável na comunidade.' },
   ],
   activities: ensinoFundamental1Activities,
+  studyTools: [
+    {
+      name: 'Educacross',
+      logo: '/partners/educacross.png',
+      badge: 'Gamificação & Jogos',
+      description:
+        'Plataforma gamificada de Matemática e Língua Portuguesa disponível no aplicativo SAS Educação para os alunos praticarem de forma lúdica e personalizada.',
+      href: 'https://app.portalsaseducacao.com.br/entrar/',
+    },
+    {
+      name: 'SAS Educação',
+      logo: '/partners/sas.png',
+      badge: 'Sistema de Ensino',
+      description:
+        'Material didático estruturado, portal digital do aluno, trilhas de aprendizagem e acompanhamento contínuo do desempenho.',
+      href: '/portal-sas',
+    },
+    {
+      name: 'VIA Maker · LEGO® Education',
+      logo: '/partners/maker.png',
+      badge: 'Cultura Maker & Robótica',
+      description:
+        'Tecnologia educacional com projetos práticos que estimulam o pensamento computacional, a criatividade e o trabalho em equipe.',
+      href: '/aula-de-robotica',
+    },
+  ],
 };
 
 export const ensinoFundamental2Segment: SegmentConfig = {

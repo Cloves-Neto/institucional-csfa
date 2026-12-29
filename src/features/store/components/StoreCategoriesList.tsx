@@ -1,44 +1,64 @@
 import { Icon } from '@iconify/react';
-import { storeCategories, storeCores } from '../data/store.data';
+import { storeCategories } from '../data/store.data';
 
 export const StoreCategoriesList = () => {
   return (
-    <div className="mb-16">
-      <h2 className="text-2xl font-bold text-brand-navy mb-8">O que você encontra no Magazine</h2>
-      <div className="space-y-4">
-        {storeCategories.map((cat, i) => {
-          const c = storeCores[cat.cor];
-          return (
-            <div
-              key={i}
-              className={`flex items-start gap-5 rounded-2xl border p-6 transition-shadow hover:shadow-md ${
-                cat.status === 'order' ? 'border-rose-200 bg-rose-50' : `${c.bg} ${c.border}`
-              }`}
+    <section className="bg-brand-navy px-6 py-16 text-white sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-blue">
+              Catálogo
+            </span>
+            <h2 className="mt-3 max-w-xl text-3xl font-black tracking-tight sm:text-4xl">
+              O que você encontra no Magazine
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-blue-100/80">
+            Itens disponíveis para pronta entrega e materiais didáticos sob encomenda.
+          </p>
+        </div>
+
+        <div className="mt-8 flex items-start gap-3.5 rounded-3xl border border-brand-blue/30 bg-brand-blue/10 p-5">
+          <Icon icon="lucide:info" className="mt-0.5 h-5 w-5 shrink-0 text-brand-blue" />
+          <div>
+            <p className="text-sm font-extrabold text-white">
+              Livros didáticos e apostilas: apenas por encomenda
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-blue-100/85">
+              Os materiais didáticos (livros SAS, apostilas e coleções por ano/série) são
+              personalizados e não ficam em estoque. Procure o Magazine com antecedência para
+              realizar o pedido.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {storeCategories.map((cat) => (
+            <article
+              key={cat.titulo}
+              className="flex items-start gap-5 rounded-3xl border border-white/10 bg-white/5 p-6 transition-colors hover:border-brand-blue/40"
             >
-              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 ${c.icon}`}>
-                <Icon icon={cat.icon} className="w-8 h-8" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <h3 className="font-bold text-brand-navy">{cat.titulo}</h3>
-                  <span className={`text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 ${c.badge}`}>
-                    {cat.status === 'available' ? (
-                      <>
-                        <Icon icon="lucide:check-circle-2" className="w-3 h-3" /> {cat.disponibilidade}
-                      </>
-                    ) : (
-                      <>
-                        <Icon icon="lucide:clock" className="w-3 h-3" /> {cat.disponibilidade}
-                      </>
-                    )}
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-blue/15 text-brand-blue">
+                <Icon icon={cat.icon} className="h-6 w-6" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-base font-extrabold text-white">{cat.titulo}</h3>
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-blue/15 px-3 py-1 text-[11px] font-bold text-brand-blue">
+                    <Icon
+                      icon={cat.status === 'available' ? 'lucide:check-circle-2' : 'lucide:clock'}
+                      className="h-3 w-3"
+                    />
+                    {cat.disponibilidade}
                   </span>
                 </div>
-                <p className="text-slate-600 text-sm leading-relaxed">{cat.desc}</p>
+                <p className="mt-2 text-sm leading-relaxed text-blue-100/80">{cat.desc}</p>
               </div>
-            </div>
-          );
-        })}
+            </article>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };

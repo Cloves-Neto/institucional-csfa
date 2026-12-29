@@ -1,57 +1,64 @@
 import { Icon } from '@iconify/react';
 import { libraryCardSteps } from '../data/library.data';
 
+const rules = [
+  'Prazo de devolução: a combinar com a equipe da biblioteca',
+  'Limite de empréstimos simultâneos: conforme orientação da equipe',
+  'Materiais de referência (dicionários, enciclopédias) disponíveis apenas para consulta local',
+  'Em caso de perda ou dano, o responsável deverá repor o exemplar',
+];
+
 export const LibraryCardSteps = () => {
   return (
-    <div className="bg-white rounded-[2rem] border border-slate-100 shadow-sm p-8 md:p-12 mb-12">
-      <div className="flex items-center gap-3 mb-8">
-        <div className="w-12 h-12 rounded-2xl bg-brand-blue/10 text-brand-blue flex items-center justify-center">
-          <Icon icon="lucide:id-card" className="w-6 h-6" />
-        </div>
-        <div>
-          <h2 className="text-2xl font-bold text-brand-navy">Carteirinha da Biblioteca</h2>
-          <p className="text-slate-500 text-sm">Obrigatória para empréstimo de livros</p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        {libraryCardSteps.map((p, i) => (
-          <div key={i} className="relative flex gap-4 items-start">
-            <div className="w-9 h-9 rounded-full bg-brand-navy text-white flex items-center justify-center font-black text-sm shrink-0">
-              {p.passo}
-            </div>
-            <div>
-              <h4 className="font-bold text-brand-navy mb-1">{p.titulo}</h4>
-              <p className="text-slate-500 text-sm leading-relaxed">{p.desc}</p>
-            </div>
-            {i < libraryCardSteps.length - 1 && (
-              <Icon icon="lucide:arrow-right" className="hidden md:block absolute -right-3 top-2 w-4 h-4 text-slate-300" />
-            )}
+    <section className="bg-brand-navy px-6 py-16 text-white sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-blue">
+              Empréstimo de Livros
+            </span>
+            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+              Carteirinha da Biblioteca
+            </h2>
           </div>
-        ))}
-      </div>
+          <p className="max-w-sm text-sm leading-relaxed text-blue-100/80">
+            Obrigatória para empréstimo domiciliar de obras do acervo.
+          </p>
+        </div>
 
-      <div className="bg-slate-50 rounded-2xl p-5 border border-slate-100 text-sm text-slate-600">
-        <p className="font-bold text-brand-navy mb-2">Regras de empréstimo</p>
-        <ul className="space-y-1.5">
-          <li className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-blue shrink-0"></span>
-            Prazo de devolução: a combinar com a equipe da biblioteca
-          </li>
-          <li className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-blue shrink-0"></span>
-            Limite de empréstimos simultâneos: conforme orientação da equipe
-          </li>
-          <li className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-blue shrink-0"></span>
-            Materiais de referência (dicionários, enciclopédias) disponíveis apenas para consulta local
-          </li>
-          <li className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-blue shrink-0"></span>
-            Em caso de perda ou dano, o responsável deverá repor o exemplar
-          </li>
-        </ul>
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {libraryCardSteps.map((p) => (
+            <article
+              key={p.titulo}
+              className="rounded-3xl border border-white/10 bg-white/5 p-6 transition-colors hover:border-brand-blue/40"
+            >
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-blue/15 text-sm font-black text-brand-blue">
+                {p.passo}
+              </span>
+              <h3 className="mt-5 text-lg font-extrabold text-white">{p.titulo}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-blue-100/80">{p.desc}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-8 rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8">
+          <div className="flex items-center gap-3 mb-4">
+            <Icon icon="lucide:info" className="h-5 w-5 text-brand-blue shrink-0" />
+            <h3 className="text-base font-extrabold text-white">Regras de empréstimo</h3>
+          </div>
+          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {rules.map((rule) => (
+              <li
+                key={rule}
+                className="flex items-start gap-2.5 text-sm text-blue-100/85"
+              >
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-blue" />
+                <span>{rule}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };

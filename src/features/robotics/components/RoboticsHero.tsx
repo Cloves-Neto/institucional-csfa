@@ -19,14 +19,28 @@ export const RoboticsHero = () => {
       />
       <div className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-brand-blue/20 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:py-20">
-        <div className="flex flex-col items-start">
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand-blue/40 bg-brand-blue/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-blue">
-            <Icon icon="lucide:bot" className="h-4 w-4" />
-            Robótica Educacional · Matrículas abertas
+      {/* Imagem full-bleed à direita no Desktop com máscara degradê homogênea da esquerda */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] overflow-hidden lg:block">
+        <img
+          src="/posts/post-1-robotica.jpg"
+          alt="Alunos montando e programando um robô no laboratório do CSFA"
+          className="h-full w-full object-cover"
+          style={{
+            maskImage:
+              "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 35%, black 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 35%, black 100%)",
+          }}
+        />
+      </div>
+
+      <div className="relative mx-auto max-w-6xl px-6 py-16 lg:py-24">
+        <div className="flex max-w-xl flex-col items-start text-left">
+          <span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-blue">
+            Tecnologia Educacional · Robótica & Informática
           </span>
 
-          <h1 className="mt-6 text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl">
+          <h1 className="mt-4 text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl">
             Seu filho criando o futuro{" "}
             <span className="text-brand-blue">com as próprias mãos</span>
           </h1>
@@ -57,7 +71,10 @@ export const RoboticsHero = () => {
 
           <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3">
             {highlights.map((item) => (
-              <li key={item.label} className="flex items-center gap-2 text-xs font-semibold text-blue-100/85">
+              <li
+                key={item.label}
+                className="flex items-center gap-2 text-xs font-semibold text-blue-100/85"
+              >
                 <Icon icon={item.icon} className="h-4 w-4 text-brand-blue" />
                 {item.label}
               </li>
@@ -65,27 +82,20 @@ export const RoboticsHero = () => {
           </ul>
         </div>
 
-        <div className="relative">
-          <div className="overflow-hidden rounded-[2rem] border border-white/15 shadow-2xl shadow-black/30">
-            <img
-              src="/posts/post-1-robotica.jpg"
-              alt="Alunos montando e programando um robô no laboratório do CSFA"
-              className="h-72 w-full object-cover sm:h-96"
-            />
-          </div>
-
-          <div className="absolute -bottom-6 left-4 right-4 rounded-2xl border border-sky-100 bg-white p-4 text-brand-navy shadow-xl sm:left-8 sm:right-auto sm:w-64">
-            <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue">
-                <Icon icon="lucide:sparkles" className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-sm font-extrabold leading-tight">Aprender fazendo</p>
-                <p className="text-xs text-slate-500">Projetos reais em todas as aulas</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* Imagem full-bleed abaixo no Mobile com máscara degradê de cima para baixo */}
+      </div>
+      <div className="pointer-events-none relative -mt-8 h-64 w-full overflow-hidden sm:h-80 lg:hidden">
+        <img
+          src="/posts/post-1-robotica.jpg"
+          alt="Alunos montando e programando um robô no laboratório do CSFA"
+          className="h-full w-full object-cover"
+          style={{
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 35%, black 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 35%, black 100%)",
+          }}
+        />
       </div>
     </section>
   );

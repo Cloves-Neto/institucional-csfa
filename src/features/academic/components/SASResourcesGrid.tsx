@@ -3,25 +3,38 @@ import { sasRecursos } from '../data/sas.data';
 
 export const SASResourcesGrid = () => {
   return (
-    <div className="mb-12">
-      <h2 className="text-3xl font-bold text-center text-brand-navy mb-4">O que o SAS oferece</h2>
-      <p className="text-center text-slate-500 mb-12 max-w-xl mx-auto">
-        Três camadas que se complementam para uma experiência educacional completa e eficaz.
-      </p>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {sasRecursos.map((item, idx) => (
-          <div 
-            key={idx}
-            className="group bg-slate-50 rounded-2xl p-8 hover:bg-white transition-all duration-300 hover:shadow-xl hover:shadow-brand-navy/5 border border-transparent hover:border-slate-100 flex flex-col items-center text-center hover:-translate-y-1"
-          >
-            <div className="w-16 h-16 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-brand-blue group-hover:text-white transition-colors duration-300">
-              <Icon icon={item.icon} className="w-7 h-7" />
-            </div>
-            <h3 className="text-lg font-bold text-brand-navy mb-3">{item.title}</h3>
-            <p className="text-slate-600 leading-relaxed text-sm">{item.desc}</p>
+    <section className="bg-brand-navy px-6 py-16 text-white sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-blue">
+              Recursos da Plataforma
+            </span>
+            <h2 className="mt-3 max-w-xl text-3xl font-black tracking-tight sm:text-4xl">
+              O que o Portal SAS oferece
+            </h2>
           </div>
-        ))}
+          <p className="max-w-sm text-sm leading-relaxed text-blue-100/80">
+            Ferramentas integradas que complementam a sala de aula para uma experiência
+            educacional completa.
+          </p>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {sasRecursos.map((item) => (
+            <article
+              key={item.title}
+              className="rounded-3xl border border-white/10 bg-white/5 p-6 transition-colors hover:border-brand-blue/40"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-blue/15 text-brand-blue">
+                <Icon icon={item.icon} className="h-6 w-6" />
+              </span>
+              <h3 className="mt-5 text-lg font-extrabold text-white">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-blue-100/80">{item.desc}</p>
+            </article>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };

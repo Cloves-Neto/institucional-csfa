@@ -78,7 +78,7 @@ export async function downloadDynamicCalendarPdf(year: number = new Date().getFu
           }
           body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            color: #0f1e36;
+            color: #0d1931;
             margin: 0;
             padding: 20px;
             background: #ffffff;
@@ -88,7 +88,7 @@ export async function downloadDynamicCalendarPdf(year: number = new Date().getFu
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 2px solid #0f1e36;
+            border-bottom: 2px solid #0d1931;
             padding-bottom: 15px;
             margin-bottom: 25px;
           }
@@ -96,7 +96,7 @@ export async function downloadDynamicCalendarPdf(year: number = new Date().getFu
             font-size: 24px;
             font-weight: 900;
             letter-spacing: 2px;
-            color: #0f1e36;
+            color: #0d1931;
           }
           .logo-subtitle {
             font-size: 11px;
@@ -111,7 +111,7 @@ export async function downloadDynamicCalendarPdf(year: number = new Date().getFu
           .doc-title {
             font-size: 18px;
             font-weight: 800;
-            color: #0f1e36;
+            color: #0d1931;
           }
           .doc-year {
             font-size: 14px;
@@ -133,7 +133,7 @@ export async function downloadDynamicCalendarPdf(year: number = new Date().getFu
           .month-title {
             font-size: 14px;
             font-weight: 800;
-            color: #0f1e36;
+            color: #0d1931;
             border-bottom: 1px solid #cbd5e1;
             padding-bottom: 6px;
             margin-bottom: 10px;
@@ -150,7 +150,7 @@ export async function downloadDynamicCalendarPdf(year: number = new Date().getFu
           }
           .event-date {
             font-weight: 800;
-            color: #0f1e36;
+            color: #0d1931;
             background: #ffffff;
             border: 1px solid #cbd5e1;
             border-radius: 6px;
