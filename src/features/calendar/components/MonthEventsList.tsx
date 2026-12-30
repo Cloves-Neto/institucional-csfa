@@ -1,3 +1,4 @@
+import { Icon } from '@iconify/react';
 import { MESES } from '../data/holidays.data';
 
 interface MonthEventsListProps {
@@ -14,25 +15,32 @@ export const MonthEventsList = ({
   onSelectDate,
 }: MonthEventsListProps) => {
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-      <div className="px-5 py-3 border-b border-slate-100 flex items-center justify-between">
-        <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">
-          Eventos · {MESES[viewMonth]}
-        </span>
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div className="px-5 py-4 border-b border-slate-200/80 bg-slate-50/70 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <Icon icon="lucide:list-todo" className="w-4 h-4 text-brand-blue" />
+          <span className="text-xs font-bold text-brand-navy uppercase tracking-wider">
+            Eventos · {MESES[viewMonth]}
+          </span>
+        </div>
         {selectedDate && (
           <button
+            type="button"
             onClick={() => onSelectDate(null)}
-            className="text-xs text-slate-400 hover:text-brand-navy transition-colors cursor-pointer"
+            className="text-xs font-semibold text-slate-500 hover:text-brand-navy transition-colors cursor-pointer"
           >
-            Limpar seleção ×
+            Limpar ×
           </button>
         )}
       </div>
 
       {notasDoMes.length === 0 ? (
-        <p className="text-slate-400 text-sm text-center py-6">Nenhum evento neste mês.</p>
+        <div className="text-center py-10 px-4">
+          <Icon icon="lucide:calendar-x" className="w-8 h-8 text-slate-300 mx-auto mb-2" />
+          <p className="text-slate-500 text-sm font-medium">Nenhum evento programado neste mês.</p>
+        </div>
       ) : (
-        <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto">
+        <div className="divide-y divide-slate-100 max-h-[420px] overflow-y-auto">
           {notasDoMes.map(([key, events]) => {
             const dateObj = new Date(key + 'T12:00:00');
             const day = dateObj.getDate();
@@ -42,27 +50,28 @@ export const MonthEventsList = ({
             return (
               <button
                 key={key}
+                type="button"
                 onClick={() => onSelectDate(isAct ? null : key)}
-                className={`w-full flex items-center gap-4 px-5 py-2.5 text-left transition-colors hover:bg-slate-50 cursor-pointer ${
-                  isAct ? 'bg-brand-blue/5' : ''
+                className={`w-full flex items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-slate-50 cursor-pointer ${
+                  isAct ? 'bg-sky-50/70' : ''
                 }`}
               >
-                <div className="shrink-0 w-12 flex items-baseline gap-1">
-                  <span className="text-sm font-black text-brand-navy">{day}</span>
-                  <span className="text-xs text-slate-400 capitalize">{weekday}</span>
+                <div className="shrink-0 w-12 h-12 rounded-xl bg-slate-100 flex flex-col items-center justify-center">
+                  <span className="text-sm font-black text-brand-navy leading-none">{day}</span>
+                  <span className="text-[10px] font-bold text-slate-500 uppercase mt-0.5">{weekday}</span>
                 </div>
-                <div className="flex-1 flex flex-wrap gap-x-4 gap-y-0.5 min-w-0">
+                <div className="flex-1 flex flex-col gap-1 min-w-0">
                   {evList.map((ev: { label: string; cor: string }, i: number) => (
-                    <span key={i} className="flex items-center gap-1.5 text-xs text-slate-600">
+                    <span key={i} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
                       <span
-                        className="w-1.5 h-1.5 rounded-full shrink-0"
+                        className="w-2 h-2 rounded-full shrink-0"
                         style={{ backgroundColor: ev.cor }}
-                      ></span>
-                      {ev.label}
+                      />
+                      <span className="truncate">{ev.label}</span>
                     </span>
                   ))}
                 </div>
-                {isAct && <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-brand-blue"></span>}
+                {isAct && <span className="shrink-0 w-2 h-2 rounded-full bg-brand-blue" />}
               </button>
             );
           })}

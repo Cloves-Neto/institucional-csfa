@@ -36,40 +36,45 @@ export const InteractiveCalendar = ({
   const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
 
   return (
-    <div className="bg-white rounded-3xl shadow-xl shadow-brand-navy/5 border border-slate-100 overflow-hidden">
+    <div className="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
       {/* Header */}
       <div className="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
         <button
+          type="button"
           onClick={onPrevMonth}
-          className="w-9 h-9 rounded-full hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Mês anterior"
+          className="w-9 h-9 rounded-xl hover:bg-white/15 flex items-center justify-center transition-colors cursor-pointer"
         >
           <Icon icon="lucide:chevron-left" className="w-5 h-5" />
         </button>
 
         <div className="text-center">
-          <h2 className="text-xl font-bold leading-none">
+          <h2 className="text-lg sm:text-xl font-black tracking-tight leading-none">
             {MESES[viewMonth]} {viewYear}
           </h2>
           <button
+            type="button"
             onClick={onGoToToday}
-            className="text-xs text-brand-blue/80 hover:text-brand-blue mt-1 transition-colors cursor-pointer"
+            className="text-xs font-semibold text-brand-blue hover:text-white mt-1.5 transition-colors cursor-pointer"
           >
-            Hoje
+            Ir para hoje
           </button>
         </div>
 
         <button
+          type="button"
           onClick={onNextMonth}
-          className="w-9 h-9 rounded-full hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Próximo mês"
+          className="w-9 h-9 rounded-xl hover:bg-white/15 flex items-center justify-center transition-colors cursor-pointer"
         >
           <Icon icon="lucide:chevron-right" className="w-5 h-5" />
         </button>
       </div>
 
       {/* Dias da semana */}
-      <div className="grid grid-cols-7 bg-slate-50 border-b border-slate-100">
+      <div className="grid grid-cols-7 bg-slate-50 border-b border-slate-200/80">
         {DIAS_SEMANA.map((d) => (
-          <div key={d} className="text-center text-xs font-bold text-slate-400 py-2.5 uppercase tracking-wider">
+          <div key={d} className="text-center text-[11px] font-bold text-slate-400 py-3 uppercase tracking-wider">
             {d}
           </div>
         ))}
@@ -95,27 +100,27 @@ export const InteractiveCalendar = ({
           return (
             <button
               key={idx}
+              type="button"
               disabled={!isValid}
               onClick={() => isValid && onSelectDate(isSelected ? null : key)}
               className={[
-                'relative aspect-square flex flex-col items-center justify-center text-sm font-medium',
+                'relative aspect-square flex flex-col items-center justify-center text-sm font-semibold',
                 'border-b border-r border-slate-100 transition-all duration-150',
-                !isValid ? 'bg-slate-50/40 cursor-default' : 'cursor-pointer hover:bg-brand-blue/5',
-                isSelected ? 'bg-brand-blue text-white ring-2 ring-brand-blue ring-offset-1 z-10 rounded-xl' : '',
+                !isValid ? 'bg-slate-50/50 cursor-default' : 'cursor-pointer hover:bg-sky-50/70',
+                isSelected ? 'bg-brand-blue text-white ring-2 ring-brand-blue ring-offset-1 z-10 rounded-xl font-bold' : '',
                 isToday && !isSelected ? 'bg-brand-navy text-white rounded-xl font-black' : '',
-                isSunday && !isSelected && !isToday ? 'text-red-400' : '',
+                isSunday && !isSelected && !isToday ? 'text-rose-400' : '',
                 isSaturday && !isSelected && !isToday ? 'text-slate-400' : '',
-                hasFeriado && !isSelected && !isToday ? 'text-red-500 font-bold' : '',
+                hasFeriado && !isSelected && !isToday ? 'text-rose-500 font-bold' : '',
               ].join(' ')}
             >
               {isValid && <span>{dayNum}</span>}
               {isValid && (hasEvento || hasFeriado) && (
-                <div className="flex gap-0.5 mt-0.5">
+                <div className="flex gap-1 mt-1">
                   {hasFeriado && (
-                    <Icon
-                      icon="lucide:circle"
-                      className={`w-1.5 h-1.5 fill-current ${
-                        isSelected || isToday ? 'text-white' : 'text-red-400'
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        isSelected || isToday ? 'bg-white' : 'bg-rose-400'
                       }`}
                     />
                   )}
@@ -135,18 +140,18 @@ export const InteractiveCalendar = ({
       </div>
 
       {/* Legenda */}
-      <div className="px-5 py-3 flex flex-wrap items-center gap-4 border-t border-slate-100 bg-slate-50/60">
-        <span className="flex items-center gap-1.5 text-xs text-slate-400">
-          <span className="w-2 h-2 rounded-full bg-red-400 shrink-0"></span>Feriado
+      <div className="px-5 py-3.5 flex flex-wrap items-center gap-5 border-t border-slate-200/80 bg-slate-50/70">
+        <span className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+          <span className="w-2 h-2 rounded-full bg-rose-400 shrink-0" />Feriado
         </span>
-        <span className="flex items-center gap-1.5 text-xs text-slate-400">
-          <span className="w-2 h-2 rounded-full bg-brand-blue shrink-0"></span>Evento
+        <span className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+          <span className="w-2 h-2 rounded-full bg-brand-blue shrink-0" />Evento
         </span>
-        <span className="flex items-center gap-1.5 text-xs text-slate-400">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>Atividade
+        <span className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />Atividade
         </span>
-        <span className="flex items-center gap-1.5 text-xs text-slate-400">
-          <span className="w-2 h-2 rounded-full bg-violet-500 shrink-0"></span>Avaliação
+        <span className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+          <span className="w-2 h-2 rounded-full bg-violet-500 shrink-0" />Avaliação
         </span>
       </div>
     </div>

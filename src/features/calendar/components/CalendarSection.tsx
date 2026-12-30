@@ -1,6 +1,5 @@
 import React from 'react';
 import { useCalendarState } from '../hooks/useCalendarState';
-import { CalendarHeaderBanner } from './CalendarHeaderBanner';
 import { InteractiveCalendar } from './InteractiveCalendar';
 import { MonthEventsList } from './MonthEventsList';
 import { SelectedDayDetails } from './SelectedDayDetails';
@@ -20,28 +19,32 @@ export const CalendarSection: React.FC = () => {
   } = useCalendarState();
 
   return (
-    <div className="flex flex-col gap-12 mt-12">
-      <CalendarHeaderBanner year={viewYear} />
-      <InteractiveCalendar
-        viewYear={viewYear}
-        viewMonth={viewMonth}
-        selectedDate={selectedDate}
-        onPrevMonth={prevMonth}
-        onNextMonth={nextMonth}
-        onGoToToday={goToToday}
-        onSelectDate={setSelectedDate}
-        colegioEventos={colegioEventos}
-      />
-      <MonthEventsList
-        viewMonth={viewMonth}
-        notasDoMes={notasDoMes}
-        selectedDate={selectedDate}
-        onSelectDate={setSelectedDate}
-      />
-      <SelectedDayDetails
-        selectedDate={selectedDate ?? ''}
-        selectedEvents={selectedEvents}
-      />
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="lg:col-span-7">
+        <InteractiveCalendar
+          viewYear={viewYear}
+          viewMonth={viewMonth}
+          selectedDate={selectedDate}
+          onPrevMonth={prevMonth}
+          onNextMonth={nextMonth}
+          onGoToToday={goToToday}
+          onSelectDate={setSelectedDate}
+          colegioEventos={colegioEventos}
+        />
+      </div>
+
+      <div className="lg:col-span-5 flex flex-col gap-6">
+        <SelectedDayDetails
+          selectedDate={selectedDate ?? ''}
+          selectedEvents={selectedEvents}
+        />
+        <MonthEventsList
+          viewMonth={viewMonth}
+          notasDoMes={notasDoMes}
+          selectedDate={selectedDate}
+          onSelectDate={setSelectedDate}
+        />
+      </div>
     </div>
   );
 };
