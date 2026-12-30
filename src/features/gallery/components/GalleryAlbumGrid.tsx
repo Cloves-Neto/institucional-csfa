@@ -63,6 +63,18 @@ export function GalleryAlbumGrid() {
             </div>
           ))}
         </div>
+      ) : albums.length === 0 ? (
+        <div className="rounded-3xl bg-white border border-sky-100 p-12 text-center shadow-xs">
+          <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-sky-50 text-brand-blue flex items-center justify-center">
+            <Icon icon="lucide:images" className="w-7 h-7" />
+          </div>
+          <h2 className="text-lg font-extrabold text-brand-navy mb-2">
+            Nenhum álbum publicado ainda
+          </h2>
+          <p className="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
+            Em breve compartilharemos aqui os registros de eventos, projetos pedagógicos e momentos especiais do Colégio São Francisco de Assis.
+          </p>
+        </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
           {albums.map((album) => {

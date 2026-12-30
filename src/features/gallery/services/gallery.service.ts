@@ -1,79 +1,6 @@
 import { httpClient, type HttpClient } from '@/core/http';
 import type { GalleryAlbum, GalleryPhoto } from '../types/gallery.types';
 
-const FALLBACK_ALBUMS: GalleryAlbum[] = [
-  {
-    id: 'album-estrutura-csfa',
-    slug: 'estrutura-e-laboratorios-csfa',
-    title: 'Estrutura & Laboratórios CSFA',
-    subtitle: 'Espaços planejados para aprendizado prático, ciências, tecnologia e convivência segura.',
-    category: 'Estrutura',
-    date: 'Institucional',
-    coverUrl: '/interno-colegio.jpg',
-    photos: [
-      {
-        id: 'est-1',
-        url: '/interno-colegio.jpg',
-        alt: 'Pátio e áreas internas do Colégio São Francisco de Assis',
-        caption: 'Ambiente acolhedor e seguro para a convivência diária dos estudantes.',
-      },
-      {
-        id: 'est-2',
-        url: '/ensino-medio/laboratorio.jpg',
-        alt: 'Laboratório de Ciências do Ensino Médio',
-        caption: 'Laboratório equipado para aulas experimentais de Química, Física e Biologia.',
-      },
-      {
-        id: 'est-3',
-        url: '/ensino-fundamental/lab-ciencias.jpg',
-        alt: 'Laboratório de Ciências do Ensino Fundamental',
-        caption: 'Descobertas científicas na prática desde o Ensino Fundamental.',
-      },
-      {
-        id: 'est-4',
-        url: '/educacao-infantil/informatica.jpg',
-        alt: 'Laboratório de Informática Educacional',
-        caption: 'Tecnologia educacional integrada ao desenvolvimento lógico dos alunos.',
-      },
-    ],
-  },
-  {
-    id: 'album-educacao-infantil',
-    slug: 'educacao-infantil-e-vivencias',
-    title: 'Educação Infantil & Vivências',
-    subtitle: 'Momentos lúdicos de culinária, leitura, esporte e criatividade nos primeiros anos.',
-    category: 'Pedagógico',
-    date: 'Dia a dia',
-    coverUrl: '/educacao-infantil/culinaria.jpg',
-    photos: [
-      {
-        id: 'inf-1',
-        url: '/educacao-infantil/culinaria.jpg',
-        alt: 'Oficina de culinária na Educação Infantil',
-        caption: 'Oficinas de culinária que estimulam autonomia e hábitos saudáveis.',
-      },
-      {
-        id: 'inf-2',
-        url: '/educacao-infantil/projeto-leitura.jpg',
-        alt: 'Projeto de leitura com alunos',
-        caption: 'Incentivo à leitura, imaginação e oralidade desde cedo.',
-      },
-      {
-        id: 'inf-3',
-        url: '/educacao-infantil/educacao-fisica.jpg',
-        alt: 'Atividades de Educação Física',
-        caption: 'Desenvolvimento motor, integração e trabalho em equipe nas quadras.',
-      },
-      {
-        id: 'inf-4',
-        url: '/poli/curso-de-ferias.jpg',
-        alt: 'Atividades lúdicas e integração',
-        caption: 'Vivências criativas e recreativas no período integral e oficinas.',
-      },
-    ],
-  },
-];
-
 export function extractPhotosFromHtml(html: string, fallbackTitle: string): GalleryPhoto[] {
   if (!html) return [];
 
@@ -150,16 +77,11 @@ export class GalleryService {
     try {
       const res = await this.client.get<any>('/gallery/albums');
       const rawList = Array.isArray(res) ? res : res?.data || [];
-      const apiAlbums = Array.isArray(rawList)
+      return Array.isArray(rawList)
         ? rawList.map(mapApiAlbumToGalleryAlbum).filter((a) => a.photos.length > 0)
         : [];
-
-      if (apiAlbums.length > 0) {
-        return apiAlbums;
-      }
-      return FALLBACK_ALBUMS;
     } catch {
-      return FALLBACK_ALBUMS;
+      return [];
     }
   }
 
@@ -171,11 +93,8 @@ export class GalleryService {
         return mapApiAlbumToGalleryAlbum(raw);
       }
     } catch {
-      // Fallback para álbuns estáticos ou busca pelo post
+      // Fallback para busca pelo post vinculado
     }
-
-    const fallbackMatch = FALLBACK_ALBUMS.find((a) => a.slug === slug || a.id === slug);
-    if (fallbackMatch) return fallbackMatch;
 
     try {
       const postRes = await this.client.get<any>(`/posts/${slug}`);
