@@ -124,15 +124,39 @@ export class BlogService {
   }
 
   async getTags(): Promise<string[]> {
+    const config = await this.getTagsConfig();
+    return config.publishedTags.length > 0 ? config.publishedTags : DEFAULT_TAGS;
+  }
+
+  async getTagsConfig(): Promise<{ fixedTags: string[]; publishedTags: string[] }> {
     try {
       const res = await this.client.get<any>("/tags");
       const list = Array.isArray(res) ? res : res?.data || [];
       if (Array.isArray(list) && list.length > 0) {
-        return list.map((t: any) => t.name || t.title).filter(Boolean);
+        const publishedTags = list
+          .filter((t: any) =>
+            typeof t.publishedPostsCount === "number"
+              ? t.publishedPostsCount > 0
+              : (t._count?.posts ?? 1) > 0
+          )
+          .map((t: any) => t.name || t.title)
+          .filter(Boolean);
+
+        const pinnedTags = list
+          .filter((t: any) => Boolean(t.isPinned))
+          .sort((a: any, b: any) => (a.pinOrder ?? 99) - (b.pinOrder ?? 99))
+          .slice(0, 6)
+          .map((t: any) => t.name || t.title)
+          .filter(Boolean);
+
+        const fixedTags =
+          pinnedTags.length > 0 ? pinnedTags : publishedTags.slice(0, 6);
+
+        return { fixedTags, publishedTags };
       }
-      return DEFAULT_TAGS;
+      return { fixedTags: DEFAULT_TAGS.slice(0, 6), publishedTags: DEFAULT_TAGS };
     } catch {
-      return DEFAULT_TAGS;
+      return { fixedTags: DEFAULT_TAGS.slice(0, 6), publishedTags: DEFAULT_TAGS };
     }
   }
 }

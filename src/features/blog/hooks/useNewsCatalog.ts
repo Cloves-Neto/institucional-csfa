@@ -10,7 +10,8 @@ export function useNewsCatalog() {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [debouncedSearch, setDebouncedSearch] = useState<string>("");
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [tags, setTags] = useState<string[]>(["TODAS"]);
+  const [fixedTags, setFixedTags] = useState<string[]>(["TODAS"]);
+  const [publishedTags, setPublishedTags] = useState<string[]>(["TODAS"]);
   const [meta, setMeta] = useState<BlogPaginationMeta>({
     page: 1,
     limit: POSTS_PER_PAGE,
@@ -28,9 +29,10 @@ export function useNewsCatalog() {
 
   useEffect(() => {
     let active = true;
-    blogService.getTags().then((tagsData) => {
+    blogService.getTagsConfig().then(({ fixedTags: fixed, publishedTags: published }) => {
       if (!active) return;
-      setTags((prev) => Array.from(new Set(["TODAS", ...tagsData, ...prev])));
+      setFixedTags(Array.from(new Set(["TODAS", ...fixed.slice(0, 6)])));
+      setPublishedTags(Array.from(new Set(["TODAS", ...published])));
     });
     return () => {
       active = false;
@@ -52,10 +54,6 @@ export function useNewsCatalog() {
         if (!active) return;
         setPosts(res.items);
         setMeta(res.meta);
-        const postTags = res.items.map((p) => p.tag).filter(Boolean);
-        if (postTags.length > 0) {
-          setTags((prev) => Array.from(new Set([...prev, ...postTags])));
-        }
       })
       .finally(() => {
         if (active) setIsLoading(false);
@@ -83,7 +81,8 @@ export function useNewsCatalog() {
     posts,
     featuredPost,
     gridPosts,
-    tags,
+    tags: fixedTags,
+    publishedTags,
     selectedTag,
     searchQuery,
     currentPage,
