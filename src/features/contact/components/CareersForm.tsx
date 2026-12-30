@@ -64,8 +64,15 @@ export const CareersForm = () => {
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 text-left">
-      <h2 className="text-2xl font-bold text-brand-navy mb-2">Trabalhe Conosco</h2>
-      <p className="text-slate-500 mb-6 text-sm">Quer fazer parte da equipe do Colégio São Francisco de Assis? Envie seus dados e currículo.</p>
+      <div className="mb-6">
+        <span className="text-xs font-bold uppercase tracking-[0.16em] text-brand-blue">
+          Recursos Humanos · Oportunidades
+        </span>
+        <h2 className="text-2xl font-black text-brand-navy mt-1">Trabalhe Conosco</h2>
+        <p className="text-slate-500 text-sm mt-1">
+          Quer fazer parte da equipe do Colégio São Francisco de Assis? Envie seus dados e currículo.
+        </p>
+      </div>
 
       {feedback && (
         <div

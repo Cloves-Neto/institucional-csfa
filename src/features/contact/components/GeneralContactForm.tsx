@@ -40,7 +40,15 @@ export const GeneralContactForm = () => {
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 text-left">
-      <h2 className="text-2xl font-bold text-brand-navy mb-6">Envie sua Mensagem</h2>
+      <div className="mb-6">
+        <span className="text-xs font-bold uppercase tracking-[0.16em] text-brand-blue">
+          Secretaria &amp; Atendimento
+        </span>
+        <h2 className="text-2xl font-black text-brand-navy mt-1">Envie sua Mensagem</h2>
+        <p className="text-slate-500 text-sm mt-1">
+          Preencha os campos abaixo e nossa equipe retornará o mais breve possível.
+        </p>
+      </div>
 
       {feedback && (
         <div
