@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
@@ -7,7 +7,10 @@ import { useBanners } from '../hooks/useBanners';
 
 export const HeroBanner = () => {
   const { banners } = useBanners();
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [Autoplay({ delay: 5000 })]);
+  const autoplay = useRef(
+    Autoplay({ delay: 5000, stopOnInteraction: false, stopOnMouseEnter: true })
+  );
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [autoplay.current]);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
 
@@ -29,13 +32,23 @@ export const HeroBanner = () => {
     emblaApi.on('reInit', onInit);
     emblaApi.on('reInit', onSelect);
     emblaApi.on('select', onSelect);
-  }, [emblaApi, onInit, onSelect]);
+
+    if (banners.length > 1) {
+      autoplay.current.play();
+    }
+
+    return () => {
+      emblaApi.off('reInit', onInit);
+      emblaApi.off('reInit', onSelect);
+      emblaApi.off('select', onSelect);
+    };
+  }, [emblaApi, onInit, onSelect, banners.length]);
 
   const displayBanners = banners;
 
   if (displayBanners.length === 0) {
     return (
-      <section className="w-full h-[24rem] sm:h-[28rem] lg:h-[32rem] xl:h-[36rem] flex flex-col items-center justify-center bg-white text-brand-navy relative overflow-hidden border-b border-slate-100">
+      <section className="w-full h-[24rem] sm:h-[28rem] lg:h-[36rem] xl:h-[42rem] 2xl:h-[46rem] flex flex-col items-center justify-center bg-white text-brand-navy relative overflow-hidden border-b border-slate-100">
         
         <div className="relative z-10 text-center px-6 max-w-4xl flex flex-col items-center gap-5">
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight uppercase text-brand-navy">
@@ -72,10 +85,10 @@ export const HeroBanner = () => {
             const content = (
               <div 
                 key={slide.id} 
-                className="flex-[0_0_100%] min-w-0 h-[24rem] sm:h-[28rem] lg:h-[32rem] xl:h-[36rem] w-full flex items-center justify-center text-white relative select-none"
+                className="flex-[0_0_100%] min-w-0 h-[24rem] sm:h-[28rem] lg:h-[36rem] xl:h-[42rem] 2xl:h-[46rem] w-full flex items-center justify-center text-white relative select-none"
               >
                 <div 
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" 
+                  className="absolute inset-0 bg-cover bg-center" 
                   style={{ backgroundImage: `url("${slide.imageUrl}")` }} 
                 />
               </div>

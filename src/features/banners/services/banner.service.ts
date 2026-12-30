@@ -12,7 +12,9 @@ export class BannerService {
 
   async getAll(): Promise<BannerItem[]> {
     try {
-      const res = await this.client.get<any>("/banners");
+      const res = await this.client.get<any>("/banners", {
+        params: { _t: Date.now() },
+      });
       const list = Array.isArray(res) ? res : res?.data || [];
       if (Array.isArray(list) && list.length > 0) {
         const activeList = list
