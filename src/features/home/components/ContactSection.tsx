@@ -49,7 +49,7 @@ export const ContactSection = () => {
   };
 
   return (
-    <section className="py-24 px-6 max-w-6xl mx-auto">
+    <section className="hidden md:block py-24 px-6 max-w-6xl mx-auto">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
         
         {/* Formulário e Contatos */}
